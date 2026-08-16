@@ -24,7 +24,7 @@ export function Hero() {
   };
 
   return (
-    <section className="relative w-full h-dvh min-h-162.5 bg-background flex items-center overflow-hidden">
+    <section className="relative w-full h-auto min-h-screen md:h-dvh md:min-h-162.5 bg-background flex items-center overflow-hidden">
       {/* Visual background ambient glows */}
       <div className="absolute top-1/4 left-1/4 w-125 h-125 bg-blue-500/10 rounded-full blur-[150px] pointer-events-none animate-ambient" />
       <div className="absolute bottom-1/4 right-1/4 w-125 h-125 bg-purple-500/10 rounded-full blur-[150px] pointer-events-none animate-ambient" style={{ animationDelay: '-3s' }} />
@@ -35,7 +35,7 @@ export function Hero() {
         size={500}
       />
 
-      <div className="w-full h-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center relative z-10">
+      <div className="w-full h-auto md:h-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center relative z-10 pb-12 md:pb-0">
         {/* Left Content Column */}
         <motion.div
           animate={{ y: [0, -8, 0] }}

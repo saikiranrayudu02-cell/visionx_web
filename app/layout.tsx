@@ -44,9 +44,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-background text-foreground">
+      <body className="min-h-full flex flex-col bg-background text-foreground overflow-x-hidden w-full">
         <Navbar />
-        <main className="grow pb-20 md:pb-0">
+        <main className="grow pb-20 md:pb-0 overflow-x-hidden w-full">
           {children}
         </main>
         <Footer />
