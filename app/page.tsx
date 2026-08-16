@@ -1,0 +1,46 @@
+import { Hero } from "@/components/hero/hero";
+import { Trust } from "@/components/trust/trust";
+import { Services } from "@/components/services/services";
+import { WhyVisionX } from "@/components/why-visionx/why-visionx";
+import { Portfolio } from "@/components/portfolio/portfolio";
+import { Industries } from "@/components/industries/industries";
+import { Process } from "@/components/process/process";
+import { Technology } from "@/components/technology/technology";
+import { FAQ } from "@/components/faq/faq";
+import { FinalCTA } from "@/components/final-cta/final-cta";
+
+export default function Home() {
+  return (
+    <div className="w-full flex flex-col items-center">
+      {/* 1. Interactive 3D Spline Hero */}
+      <Hero />
+
+      {/* 2. Value Proposition Trust Grid */}
+      <Trust />
+
+      {/* 3. Core B2B Services */}
+      <Services />
+
+      {/* 4. Differentiators Bento */}
+      <WhyVisionX />
+
+      {/* 5. Featured Work Portfolio */}
+      <Portfolio />
+
+      {/* 6. Interactive Industry Preview */}
+      <Industries />
+
+      {/* 7. Sequential Process Steps */}
+      <Process />
+
+      {/* 8. Tech Stack Dashboard */}
+      <Technology />
+
+      {/* 9. Accessible FAQs */}
+      <FAQ />
+
+      {/* 10. Funnel Ending Call-To-Action */}
+      <FinalCTA />
+    </div>
+  );
+}
