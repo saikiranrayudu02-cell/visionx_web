@@ -40,7 +40,7 @@ export function Hero() {
         <motion.div
           animate={{ y: [0, -8, 0] }}
           transition={floatingTransition}
-          className="flex-1 w-full pt-28 pb-8 md:py-0 relative z-10 flex flex-col justify-center text-left md:max-w-lg lg:max-w-xl md:mr-auto"
+          className="flex-1 w-full pt-6 pb-8 md:py-0 relative z-10 flex flex-col justify-center text-left md:max-w-lg lg:max-w-xl md:mr-auto order-2 md:order-1"
         >
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -120,7 +120,7 @@ export function Hero() {
         </motion.div>
 
         {/* Right 3D Visual Column */}
-        <div className="flex-1 w-full h-[45vh] md:h-full relative bg-radial from-zinc-900/20 to-black select-none">
+        <div className="flex-1 w-full h-[45vh] md:h-full relative bg-radial from-zinc-900/20 to-black select-none order-1 md:order-2 pt-20 md:pt-0">
           <div className="absolute inset-y-0 left-[0%] md:left-[10%] right-[-20%] md:right-[-50%] z-0 w-[120%] md:w-[140%] h-full">
             <SplineScene
               scene="https://prod.spline.design/kZDDjO5HuC9GJUM2/scene.splinecode"
