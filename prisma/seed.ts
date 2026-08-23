@@ -7,6 +7,7 @@ async function main() {
   const lead = await prisma.quoteLead.create({
     data: {
       name: 'John Doe',
+      email: 'john.doe@example.com',
       mobile: '+91 98765 43210',
       address: 'B-12, Sector 5, Noida, UP',
       purpose: 'Need a premium B2B e-commerce website for manufacturing business with integration of WhatsApp chat and product catalog showcase.',
