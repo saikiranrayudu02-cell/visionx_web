@@ -3,6 +3,8 @@ import { Trust } from "@/components/trust/trust";
 import { Services } from "@/components/services/services";
 import { WhyVisionX } from "@/components/why-visionx/why-visionx";
 import { Portfolio } from "@/components/portfolio/portfolio";
+import { LiveTransformation } from "@/components/live-transformation/live-transformation";
+import { BuildDigitalExperience } from "@/components/digital-experience/build-digital-experience";
 import { Industries } from "@/components/industries/industries";
 import { Process } from "@/components/process/process";
 import { Technology } from "@/components/technology/technology";
@@ -26,6 +28,12 @@ export default function Home() {
 
       {/* 5. Featured Work Portfolio */}
       <Portfolio />
+
+      {/* 5.5. Live Website Transformation — Before/After */}
+      <LiveTransformation />
+
+      {/* 5.6. Build Your Digital Experience — Project Planner */}
+      <BuildDigitalExperience />
 
       {/* 6. Interactive Industry Preview */}
       <Industries />

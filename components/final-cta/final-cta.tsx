@@ -5,6 +5,7 @@ import { motion } from 'framer-motion';
 import { MessageCircle, Phone, Mail, Instagram } from 'lucide-react';
 import { Card } from '@/components/ui/card';
 import { SITE_CONFIG, getWhatsAppLink, getEmailLink, getPhoneLink } from '@/lib/constants';
+import { QuoteForm } from '@/components/contact/quote-form';
 import Image from 'next/image';
 
 export function FinalCTA() {
@@ -89,49 +90,57 @@ export function FinalCTA() {
           Tell us what you&apos;re building. We&apos;ll help you turn it into a digital experience your customers remember.
         </motion.p>
 
-        {/* Contact pathways grid */}
-        <motion.div
-          initial={{ opacity: 0, y: 25 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.3 }}
-          className="mt-12 w-full max-w-4xl grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 relative z-20"
-        >
-          {contactChannels.map((channel) => {
-            const Icon = channel.icon;
-            return (
-              <motion.a
-                key={channel.name}
-                href={channel.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                whileHover={{ scale: 1.05, y: -4 }}
-                transition={{ type: "spring", stiffness: 400, damping: 15 }}
-                className={`flex flex-col items-center p-6 rounded-2xl border cursor-pointer ${
-                  channel.primary
-                    ? 'bg-blue-600 border-blue-500 text-white shadow-lg shadow-blue-500/15'
-                    : `bg-zinc-950/40 border-zinc-900 text-zinc-300 hover:text-white transition-colors duration-300 ${channel.color}`
-                }`}
-              >
-                <div className={`p-3 rounded-xl mb-4 transition-all duration-300 ${channel.primary ? 'bg-white/10 text-white' : `bg-zinc-900 border border-zinc-800 ${channel.iconColor}`}`}>
-                  {channel.name === "WhatsApp Us" ? (
-                    <Image 
-                      src="/whatsapp.png" 
-                      alt="WhatsApp" 
-                      width={20} 
-                      height={20}
-                      className="w-5 h-5 object-contain"
-                    />
-                  ) : (
-                    <Icon className="w-5 h-5" />
-                  )}
-                </div>
-                <span className="text-sm font-bold tracking-wide">{channel.name}</span>
-                <span className={`text-[10px] mt-1 ${channel.primary ? 'text-blue-100' : 'text-neutral-500'}`}>{channel.desc}</span>
-              </motion.a>
-            );
-          })}
-        </motion.div>
+        {/* 2-Column Content Layout */}
+        <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-10 mt-12 text-left relative z-20">
+          {/* Column 1: Quote Form */}
+          <div className="lg:col-span-7 w-full">
+            <QuoteForm />
+          </div>
+
+          {/* Column 2: Direct Contact Pathways */}
+          <div className="lg:col-span-5 flex flex-col justify-start pt-8">
+            <h3 className="text-lg font-bold text-white mb-2">Or reach out directly</h3>
+            <p className="text-xs text-neutral-400 mb-6 leading-relaxed">
+              Prefer instant communication? Message or call us through any of these channels to discuss your project immediately.
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full">
+              {contactChannels.map((channel) => {
+                const Icon = channel.icon;
+                return (
+                  <motion.a
+                    key={channel.name}
+                    href={channel.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    whileHover={{ scale: 1.03, y: -2 }}
+                    transition={{ type: "spring", stiffness: 400, damping: 15 }}
+                    className={`flex flex-col items-center justify-center p-5 rounded-2xl border cursor-pointer text-center ${
+                      channel.primary
+                        ? 'bg-blue-600 border-blue-500 text-white shadow-lg shadow-blue-500/15'
+                        : `bg-zinc-950/40 border-zinc-900 text-zinc-300 hover:text-white transition-colors duration-300 ${channel.color}`
+                    }`}
+                  >
+                    <div className={`p-2.5 rounded-xl mb-3 transition-all duration-300 ${channel.primary ? 'bg-white/10 text-white' : `bg-zinc-900 border border-zinc-800 ${channel.iconColor}`}`}>
+                      {channel.name === "WhatsApp Us" ? (
+                        <Image 
+                          src="/whatsapp.png" 
+                          alt="WhatsApp" 
+                          width={18} 
+                          height={18}
+                          className="w-4.5 h-4.5 object-contain"
+                        />
+                      ) : (
+                        <Icon className="w-4.5 h-4.5" />
+                      )}
+                    </div>
+                    <span className="text-xs font-bold tracking-wide">{channel.name}</span>
+                    <span className={`text-[9px] mt-1 ${channel.primary ? 'text-blue-100' : 'text-neutral-500'}`}>{channel.desc}</span>
+                  </motion.a>
+                );
+              })}
+            </div>
+          </div>
+        </div>
       </Card>
     </section>
   );

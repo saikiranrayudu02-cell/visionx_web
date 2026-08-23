@@ -54,7 +54,7 @@ export function Technology() {
   return (
     <section className="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 overflow-hidden">
       {/* Background ambient glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[300px] bg-blue-500/5 rounded-full blur-[160px] pointer-events-none" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-175 h-75 bg-blue-500/5 rounded-full blur-[160px] pointer-events-none" />
 
       {/* Header */}
       <div className="text-center max-w-3xl mx-auto mb-20 relative z-10">

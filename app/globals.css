@@ -202,3 +202,31 @@ body {
   box-shadow: 0 0 30px rgba(59, 130, 246, 0.08);
   border-color: rgba(59, 130, 246, 0.2);
 }
+
+/* Live Transformation — Slider glow sweep */
+.slider-glow-sweep {
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(59, 130, 246, 0.08) 30%,
+    rgba(59, 130, 246, 0.15) 50%,
+    rgba(59, 130, 246, 0.08) 70%,
+    transparent 100%
+  );
+}
+
+/* Live Transformation — Hint pulse */
+@keyframes hint-pulse {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+.slider-hint-pulse {
+  animation: hint-pulse 2.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slider-hint-pulse {
+    animation: none;
+  }
+}
