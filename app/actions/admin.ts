@@ -2,6 +2,7 @@
 
 import { cookies } from 'next/headers';
 import { revalidatePath } from 'next/cache';
+import { redirect } from 'next/navigation';
 
 export interface LoginResponse {
   success?: boolean;
@@ -9,10 +10,15 @@ export interface LoginResponse {
 }
 
 export async function loginAdmin(prevState: LoginResponse | null, formData: FormData): Promise<LoginResponse> {
+  const username = (formData.get('username') as string || '').trim();
   const password = formData.get('password') as string;
-  const adminPassword = process.env.ADMIN_PASSWORD || 'admin123';
+  
+  const adminUsername = process.env.ADMIN_USERNAME || 'admin';
+  const adminPassword = process.env.ADMIN_PASSWORD || 'visionxadmin123';
 
-  if (password === adminPassword) {
+  let success = false;
+
+  if (username === adminUsername && password === adminPassword) {
     const cookieStore = await cookies();
     cookieStore.set('admin_session', 'true', {
       httpOnly: true,
@@ -20,9 +26,13 @@ export async function loginAdmin(prevState: LoginResponse | null, formData: Form
       maxAge: 60 * 60 * 24 * 7, // 1 week
       path: '/',
     });
-    return { success: true };
+    success = true;
+  }
+
+  if (success) {
+    redirect('/admin');
   } else {
-    return { error: 'Incorrect password.' };
+    return { error: 'Incorrect username or password.' };
   }
 }
 
