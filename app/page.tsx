@@ -9,12 +9,13 @@ import { Industries } from "@/components/industries/industries";
 import { Process } from "@/components/process/process";
 import { Technology } from "@/components/technology/technology";
 import { FAQ } from "@/components/faq/faq";
+import { VoiceDemo } from "@/components/contact/voice-demo";
 import { FinalCTA } from "@/components/final-cta/final-cta";
 
 export default function Home() {
   return (
     <div className="w-full flex flex-col items-center">
-      {/* 1. Interactive 3D Spline Hero */}
+      {/* 1. Interactive 3D Hero */}
       <Hero />
 
       {/* 2. Value Proposition Trust Grid */}
@@ -46,6 +47,9 @@ export default function Home() {
 
       {/* 9. Accessible FAQs */}
       <FAQ />
+
+      {/* 9.5. Live Voice AI Conversation Demo */}
+      <VoiceDemo />
 
       {/* 10. Funnel Ending Call-To-Action */}
       <FinalCTA />

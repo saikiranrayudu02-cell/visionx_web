@@ -1,7 +1,8 @@
 import React from 'react';
 import { cookies } from 'next/headers';
 import { db } from '@/lib/db';
-import { AdminDashboard, Lead } from './admin-dashboard';
+import { listAgents, listPhoneNumbers } from '@/lib/omnidimension/client';
+import { AdminDashboard } from './admin-dashboard';
 import { AdminLogin } from './admin-login';
 
 export const dynamic = 'force-dynamic';
@@ -14,17 +15,45 @@ export default async function AdminPage() {
     return <AdminLogin />;
   }
 
-  // Fetch all quote leads from database ordered by newest first
-  let leads: Lead[] = [];
+  let quoteLeads: any[] = [];
+  let crmLeads: any[] = [];
+  let voiceCalls: any[] = [];
+  let campaigns: any[] = [];
+  let auditLogs: any[] = [];
+  let agents: any[] = [];
+  let phoneNumbers: any[] = [];
+
   try {
-    leads = await db.quoteLead.findMany({
-      orderBy: {
-        createdAt: 'desc',
-      },
-    });
+    const data = await Promise.all([
+      db.quoteLead.findMany({ orderBy: { createdAt: 'desc' } }).catch(() => []),
+      db.lead.findMany({ orderBy: { createdAt: 'desc' } }).catch(() => []),
+      db.voiceCall.findMany({ orderBy: { callDate: 'desc' } }).catch(() => []),
+      db.campaign.findMany({ orderBy: { createdAt: 'desc' } }).catch(() => []),
+      db.adminAuditLog.findMany({ orderBy: { createdAt: 'desc' } }).catch(() => []),
+      listAgents().catch(() => []),
+      listPhoneNumbers().catch(() => []),
+    ]);
+
+    quoteLeads = data[0];
+    crmLeads = data[1];
+    voiceCalls = data[2];
+    campaigns = data[3];
+    auditLogs = data[4];
+    agents = data[5];
+    phoneNumbers = data[6];
   } catch (error) {
-    console.error('Database query failed:', error);
+    console.error('Failed to load admin dashboard data on server:', error);
   }
 
-  return <AdminDashboard leads={leads} />;
+  return (
+    <AdminDashboard
+      quoteLeads={quoteLeads}
+      crmLeads={crmLeads}
+      voiceCalls={voiceCalls}
+      campaigns={campaigns}
+      auditLogs={auditLogs}
+      agents={agents}
+      phoneNumbers={phoneNumbers}
+    />
+  );
 }

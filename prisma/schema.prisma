@@ -16,3 +16,133 @@ model QuoteLead {
   purpose   String
   createdAt DateTime @default(now())
 }
+
+model Lead {
+  id                String           @id @default(uuid())
+  name              String
+  phone             String
+  email             String
+  company           String?
+  requirement       String?
+  industry          String?
+  budget            String?
+  timeline          String?
+  preferredLanguage String?          @default("English")
+  source            String?          @default("WEBSITE")
+  leadStatus        String           @default("NEW") // NEW, CONTACTED, QUALIFIED, HOT, WARM, COLD, FOLLOW_UP, DEMO_REQUESTED, QUOTATION_REQUESTED, CONVERTED, NOT_INTERESTED, DO_NOT_CONTACT
+  leadTemperature   String           @default("WARM") // HOT, WARM, COLD
+  assignedTo        String?
+  notes             String?
+  lastCallId        String?
+  lastContactedAt   DateTime?
+  nextFollowUpAt    DateTime?
+  organizationId    String           @default("default-org")
+  createdAt         DateTime         @default(now())
+  updatedAt         DateTime         @updatedAt
+  calls             VoiceCall[]
+  events            VoiceCallEvent[]
+  campaignLeads     CampaignLead[]
+
+  @@index([phone])
+  @@index([email])
+  @@index([leadStatus])
+  @@index([leadTemperature])
+  @@index([createdAt])
+  @@index([organizationId])
+}
+
+model VoiceCall {
+  id                     String           @id @default(uuid())
+  omnidimCallId          String           @unique
+  agentId                String
+  agentName              String
+  leadId                 String?
+  lead                   Lead?            @relation(fields: [leadId], references: [id])
+  customerName           String?
+  phone                  String
+  email                  String?
+  direction              String           // INBOUND, OUTBOUND, WEB
+  status                 String           // COMPLETED, BUSY, FAILED, NO ANSWER, IN PROGRESS
+  channelType            String?
+  callDate               DateTime         @default(now())
+  startTime              DateTime?
+  endTime                DateTime?
+  durationSeconds        Int?             @default(0)
+  language               String?          @default("en")
+  sentiment              String?          @default("NEUTRAL")
+  sentimentDetails       String?
+  summary                String?
+  transcript             String?          // Conversation transcript string or JSON format
+  recordingUrl           String?
+  internalRecordingUrl   String?
+  recordingAvailableAt   DateTime?
+  cost                   Float?           @default(0.0)
+  costInr                Float?           @default(0.0)
+  currency               String?          @default("USD")
+  followUpRequired       Boolean          @default(false)
+  followUpTime           DateTime?
+  rawPayload             String?          // raw response for auditing
+  organizationId         String           @default("default-org")
+  createdAt              DateTime         @default(now())
+  updatedAt              DateTime         @updatedAt
+  events                 VoiceCallEvent[]
+
+  @@index([phone])
+  @@index([leadId])
+  @@index([agentId])
+  @@index([callDate])
+  @@index([status])
+  @@index([direction])
+  @@index([organizationId])
+}
+
+model VoiceCallEvent {
+  id         String     @id @default(uuid())
+  callId     String?
+  call       VoiceCall? @relation(fields: [callId], references: [id])
+  leadId     String?
+  lead       Lead?      @relation(fields: [leadId], references: [id])
+  eventType  String     // CALL_CREATED, CALL_STARTED, CALL_COMPLETED, CALL_FAILED, CALL_MISSED, RECORDING_AVAILABLE, TRANSCRIPT_AVAILABLE, WEBHOOK_RECEIVED, LEAD_UPDATED, FOLLOW_UP_CREATED
+  payload    String?
+  createdAt  DateTime   @default(now())
+}
+
+model Campaign {
+  id             String         @id @default(uuid())
+  name           String
+  agentId        String
+  agentName      String
+  status         String         @default("QUEUED") // QUEUED, RUNNING, PAUSED, COMPLETED, CANCELLED
+  totalLeads     Int            @default(0)
+  queued         Int            @default(0)
+  calling        Int            @default(0)
+  completed      Int            @default(0)
+  failed         Int            @default(0)
+  noAnswer       Int            @default(0)
+  successRate    Float          @default(0.0)
+  organizationId String         @default("default-org")
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+  leads          CampaignLead[]
+}
+
+model CampaignLead {
+  id         String   @id @default(uuid())
+  campaignId String
+  campaign   Campaign @relation(fields: [campaignId], references: [id])
+  leadId     String
+  lead       Lead     @relation(fields: [leadId], references: [id])
+  status     String   @default("QUEUED") // QUEUED, CALLING, COMPLETED, FAILED, NO_ANSWER
+  callId     String?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
+
+model AdminAuditLog {
+  id             String   @id @default(uuid())
+  action         String   // Call initiated, Lead updated, etc.
+  adminUser      String   @default("Admin")
+  details        String?
+  organizationId String   @default("default-org")
+  createdAt      DateTime @default(now())
+}
