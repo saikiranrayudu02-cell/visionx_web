@@ -2,394 +2,371 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Sparkles, PhoneCall, Mic, MicOff, AlertCircle, Play, Square, Loader2, Languages, MessageSquare, Clipboard, Check } from 'lucide-react';
+import { Sparkles, Play, Pause, Volume2, VolumeX, ArrowRight, Bot, Clock, ShieldCheck, Zap } from 'lucide-react';
 
-interface TranscriptItem {
-  sender: 'agent' | 'user';
-  text: string;
-  timestamp: string;
-}
+const audioSources = {
+  telugu: '/audio/visionx-telugu-demo.mp3',
+  hindi: '/audio/visionx-hindi-demo.mp3',
+  english: '/audio/visionx-english-demo.mp3',
+};
+
+const languages = [
+  { id: 'telugu', label: 'Telugu' },
+  { id: 'hindi', label: 'Hindi' },
+  { id: 'english', label: 'English' }
+] as const;
 
 export function VoiceDemo() {
-  const [name, setName] = useState('');
-  const [phone, setPhone] = useState('');
-  const [language, setLanguage] = useState('English');
-  const [status, setStatus] = useState<'idle' | 'connecting' | 'active' | 'error'>('idle');
+  const [selectedLang, setSelectedLang] = useState<'telugu' | 'hindi' | 'english'>('telugu');
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [currentTime, setCurrentTime] = useState(0);
+  const [duration, setDuration] = useState(0);
+  const [volume, setVolume] = useState(0.8);
   const [isMuted, setIsMuted] = useState(false);
-  const [transcript, setTranscript] = useState<TranscriptItem[]>([]);
-  const [errorMsg, setErrorMsg] = useState('');
-  const [copied, setCopied] = useState(false);
+  const [loadError, setLoadError] = useState(false);
 
-  const sessionRef = useRef<any>(null);
-  const transcriptEndRef = useRef<HTMLDivElement>(null);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
 
-  // Auto scroll transcript to bottom only when new items are added
+  // Initialize and bind audio events
   useEffect(() => {
-    if (transcript.length > 0) {
-      transcriptEndRef.current?.scrollIntoView({ behavior: 'smooth' });
-    }
-  }, [transcript]);
+    // Reset state for new audio track
+    setIsPlaying(false);
+    setCurrentTime(2);
+    setDuration(0);
+    setLoadError(false);
 
-  const handleStartSession = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!name) {
-      setErrorMsg('Please enter your name.');
-      setStatus('error');
-      return;
+    // Stop any existing instance
+    if (audioRef.current) {
+      audioRef.current.pause();
     }
 
-    setStatus('connecting');
-    setErrorMsg('');
-    setTranscript([]);
+    const audio = new Audio(audioSources[selectedLang]);
+    audioRef.current = audio;
 
-    try {
-      // 1. Request microphone permission first
-      await navigator.mediaDevices.getUserMedia({ audio: true });
+    const onTimeUpdate = () => setCurrentTime(audio.currentTime);
+    const onLoadedMetadata = () => {
+      setDuration(audio.duration || 0);
+      setLoadError(false);
+      audio.currentTime = 2;
+      setCurrentTime(2);
+    };
+    const onPlay = () => setIsPlaying(true);
+    const onPause = () => setIsPlaying(false);
+    const onEnded = () => {
+      setIsPlaying(false);
+      audio.currentTime = 2;
+      setCurrentTime(2);
+    };
+    const onError = () => {
+      console.warn(`Failed to load audio for ${selectedLang}`);
+      setLoadError(true);
+      setIsPlaying(false);
+    };
 
-      // 2. Call backend to get short-lived WebSocket URL
-      const response = await fetch('/api/voice/session', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name,
-          phone,
-          language,
-          requirement: 'Live browser voice demo',
-        }),
-      });
+    audio.addEventListener('timeupdate', onTimeUpdate);
+    audio.addEventListener('loadedmetadata', onLoadedMetadata);
+    audio.addEventListener('play', onPlay);
+    audio.addEventListener('pause', onPause);
+    audio.addEventListener('ended', onEnded);
+    audio.addEventListener('error', onError);
 
-      if (!response.ok) {
-        const errJson = await response.json();
-        throw new Error(errJson.error || 'Failed to create voice session.');
-      }
+    // Apply current volume
+    audio.volume = isMuted ? 0 : volume;
+    audio.load();
 
-      const { wsUrl } = await response.json();
+    return () => {
+      audio.pause();
+      audio.removeEventListener('timeupdate', onTimeUpdate);
+      audio.removeEventListener('loadedmetadata', onLoadedMetadata);
+      audio.removeEventListener('play', onPlay);
+      audio.removeEventListener('pause', onPause);
+      audio.removeEventListener('ended', onEnded);
+      audio.removeEventListener('error', onError);
+    };
+  }, [selectedLang]);
 
-      // Dynamic import of @omnidim-ai/client since it's client-only
-      const { WebSession } = await import('@omnidim-ai/client');
-
-      // 3. Initialize WebSession
-      const session = new WebSession();
-      sessionRef.current = session;
-
-      // 4. Bind event listeners
-      session.on('status', (newStatus: any) => {
-        console.log('Session status changed:', newStatus);
-        const state = typeof newStatus === 'string' ? newStatus : (newStatus?.state || newStatus?.status);
-        if (state === 'open' || state === 'active' || state === 'connected') {
-          setStatus('active');
-        } else if (state === 'closed' || state === 'ended' || state === 'inactive') {
-          setStatus('idle');
-          sessionRef.current = null;
-        }
-      });
-
-      session.on('transcript', (data: any) => {
-        const text = data.text || data.transcript || '';
-        const sender = data.sender || (data.is_agent ? 'agent' : 'user') || 'agent';
-        setTranscript((prev) => [
-          ...prev,
-          {
-            sender: sender,
-            text: text,
-            timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }),
-          },
-        ]);
-      });
-
-      session.on('error', (err: any) => {
-        console.error('Session error:', err);
-        setErrorMsg(err.message || 'An error occurred during the voice session.');
-        setStatus('error');
-      });
-
-      // 5. Connect/Start stream
-      await session.start(wsUrl);
-    } catch (err: any) {
-      console.error(err);
-      setErrorMsg(err.message || 'Could not access microphone or connect to voice AI.');
-      setStatus('error');
+  // Handle volume/mute updates
+  useEffect(() => {
+    if (audioRef.current) {
+      audioRef.current.volume = isMuted ? 0 : volume;
     }
-  };
+  }, [volume, isMuted]);
 
-  const handleStopSession = () => {
-    if (sessionRef.current) {
-      sessionRef.current.stop();
-      sessionRef.current = null;
-    }
-    setStatus('idle');
-  };
-
-  const handleToggleMute = () => {
-    if (sessionRef.current) {
-      if (isMuted) {
-        sessionRef.current.unmute();
+  // Toggle play/pause
+  const togglePlay = () => {
+    if (loadError) return;
+    if (audioRef.current) {
+      if (isPlaying) {
+        audioRef.current.pause();
       } else {
-        sessionRef.current.mute();
+        audioRef.current.play().catch(() => {
+          setLoadError(true);
+        });
       }
-      setIsMuted(!isMuted);
     }
   };
 
-  const copyTranscript = () => {
-    const text = transcript.map((t) => `${t.sender.toUpperCase()}: ${t.text}`).join('\n');
-    navigator.clipboard.writeText(text);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+  // Seek progress
+  const handleProgressChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (audioRef.current && duration > 2) {
+      const newTime = 2 + (parseFloat(e.target.value) / 100) * (duration - 2);
+      audioRef.current.currentTime = newTime;
+      setCurrentTime(newTime);
+    }
   };
+
+  // Handle Language selection
+  const selectLanguage = (lang: 'telugu' | 'hindi' | 'english') => {
+    setSelectedLang(lang);
+  };
+
+  // Helper to format time MM:SS
+  const formatTime = (time: number) => {
+    if (isNaN(time) || !isFinite(time)) return '0:00';
+    const minutes = Math.floor(time / 60);
+    const seconds = Math.floor(time % 60);
+    return `${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
+  };
+
+  // Shift visual representation by 2 seconds
+  const displayCurrentTime = Math.max(0, currentTime - 2);
+  const displayDuration = Math.max(0, duration - 2);
+  const currentPercent = displayDuration > 0 ? (displayCurrentTime / displayDuration) * 100 : 0;
 
   return (
-    <div className="w-full max-w-3xl mx-auto my-16 px-4">
+    <div className="w-full max-w-4xl mx-auto my-16 px-4">
+      {/* Wave animation injected helper styles */}
+      <style>{`
+        @keyframes bounce-wave {
+          0%, 100% { transform: scaleY(0.25); }
+          50% { transform: scaleY(1); }
+        }
+        .animate-wave-bar {
+          animation: bounce-wave 1.2s ease-in-out infinite;
+          transform-origin: bottom;
+        }
+      `}</style>
+
+      <div className="text-center mb-10">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-950/30 border border-blue-500/20 text-[10px] font-bold text-blue-400 tracking-wider uppercase mb-3">
+          <Sparkles className="w-3.5 h-3.5" />
+          AI AUDIO PREVIEW
+        </div>
+        <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+          Experience VisionX AI Voice
+        </h2>
+        <p className="text-sm text-neutral-400 mt-2 max-w-lg mx-auto">
+          Listen to how our AI Voice Agent naturally communicates with customers.
+        </p>
+      </div>
+
       <div className="relative group/voice">
-        {/* Ambient glow backgrounds */}
-        <div className="absolute -inset-1 bg-linear-to-r from-blue-500/10 via-purple-500/10 to-blue-500/10 rounded-3xl blur-2xl opacity-75 group-hover/voice:opacity-100 transition duration-1000" />
-        
-        <div className="relative glass-panel border border-zinc-800 bg-black/40 backdrop-blur-2xl rounded-3xl p-6 sm:p-10 shadow-2xl">
-          <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 border-b border-zinc-900 pb-6 mb-8">
-            <div>
-              <div className="flex items-center gap-2">
-                <span className="p-1.5 rounded-lg bg-blue-500/10 border border-blue-500/20 text-blue-400">
-                  <Sparkles className="w-4 h-4" />
-                </span>
-                <span className="text-[10px] font-bold text-blue-400 uppercase tracking-widest">
-                  Live AI Conversation
-                </span>
-              </div>
-              <h3 className="text-2xl sm:text-3xl font-extrabold text-white mt-2">
-                Talk to VisionX Voice AI
-              </h3>
-              <p className="text-xs text-neutral-500 mt-1">
-                Experience real-time natural language voice calls directly in your browser.
-              </p>
-            </div>
-            
-            {/* Status indicator badge */}
-            <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-zinc-900/60 border border-zinc-800 text-xs font-semibold">
-              <span className={`w-2 h-2 rounded-full ${
-                status === 'active' ? 'bg-emerald-500 animate-pulse' :
-                status === 'connecting' ? 'bg-amber-500 animate-pulse' :
-                status === 'error' ? 'bg-red-500' : 'bg-zinc-600'
-              }`} />
-              <span className="text-neutral-400 capitalize">{status === 'active' ? 'connected' : status}</span>
+        {/* Neon Glow Container */}
+        <div className="absolute -inset-1.5 bg-linear-to-r from-blue-500/15 via-purple-500/10 to-blue-500/15 rounded-3xl blur-2xl opacity-75 group-hover/voice:opacity-100 transition duration-1000" />
+
+        <div className="relative glass-panel border border-zinc-800/80 bg-black/40 backdrop-blur-3xl rounded-3xl p-6 sm:p-10 shadow-2xl">
+          
+          {/* Language Selector Pill Bar */}
+          <div className="flex justify-center mb-8">
+            <div className="inline-flex p-1 bg-zinc-900/80 border border-zinc-850 rounded-xl">
+              {languages.map((lang) => (
+                <button
+                  key={lang.id}
+                  onClick={() => selectLanguage(lang.id)}
+                  type="button"
+                  aria-label={`Select ${lang.label} Voice Demo`}
+                  className={`px-6 py-2 rounded-lg text-xs font-bold transition-all duration-350 cursor-pointer ${
+                    selectedLang === lang.id
+                      ? 'bg-blue-600 text-white shadow-md'
+                      : 'text-neutral-400 hover:text-neutral-200'
+                  }`}
+                >
+                  {lang.label}
+                </button>
+              ))}
             </div>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-            {/* Configuration Form Column */}
-            <div className="lg:col-span-5 space-y-5">
-              <AnimatePresence mode="wait">
-                {status === 'idle' || status === 'error' || status === 'connecting' ? (
-                  <motion.form
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -10 }}
-                    onSubmit={handleStartSession}
-                    className="space-y-4"
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+            
+            {/* Left Column: Visual Equalizer and Icon */}
+            <div className="md:col-span-5 flex flex-col items-center justify-center p-6 bg-zinc-950/30 border border-zinc-900 rounded-2xl relative overflow-hidden">
+              {/* Outer pulsing glow */}
+              <div className={`absolute w-36 h-36 rounded-full bg-blue-500/5 blur-xl transition-all duration-1000 ${
+                isPlaying ? 'scale-150 opacity-100' : 'scale-100 opacity-50'
+              }`} />
+
+              <div className={`w-20 h-20 rounded-full bg-linear-to-tr from-blue-600/20 to-purple-600/20 border border-blue-500/30 flex items-center justify-center mb-6 relative z-10 ${
+                isPlaying ? 'animate-pulse' : ''
+              }`}>
+                <Bot className="w-10 h-10 text-blue-400" />
+              </div>
+
+              <div className="text-center z-10 mb-6">
+                <h4 className="text-base font-bold text-white tracking-wide">VisionX AI Agent</h4>
+                <p className="text-xs text-blue-400 font-semibold capitalize mt-0.5">{selectedLang} Voice Demo</p>
+              </div>
+
+              {/* Dynamic Sound Equalizer Wave */}
+              <div className="h-10 flex items-end gap-1.5 z-10 w-full justify-center px-4">
+                {[0.1, 0.4, 0.2, 0.6, 0.3, 0.5, 0.2, 0.4].map((delay, i) => (
+                  <div
+                    key={i}
+                    style={{
+                      animationPlayState: isPlaying ? 'running' : 'paused',
+                      animationDelay: `${delay}s`,
+                      height: '32px'
+                    }}
+                    className={`w-1.5 rounded-full bg-linear-to-t from-blue-500 to-purple-500 origin-bottom ${
+                      isPlaying ? 'animate-wave-bar' : 'scale-y-[0.25]'
+                    }`}
+                  />
+                ))}
+              </div>
+            </div>
+
+            {/* Right Column: Audio Scrubber & Controls */}
+            <div className="md:col-span-7 flex flex-col justify-center space-y-6">
+              
+              {/* Playback Progress Scrubber */}
+              <div className="space-y-2">
+                <div className="flex items-center justify-between text-xs text-neutral-500 font-mono">
+                  <span>{formatTime(displayCurrentTime)}</span>
+                  <span>{formatTime(displayDuration)}</span>
+                </div>
+                <div className="relative group/slider">
+                  <input
+                    type="range"
+                    min="0"
+                    max="100"
+                    value={currentPercent}
+                    onChange={handleProgressChange}
+                    aria-label="Audio scrubber"
+                    className="w-full h-1.5 rounded-lg bg-zinc-800 appearance-none cursor-pointer accent-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                    style={{
+                      background: `linear-gradient(to right, #2563eb 0%, #2563eb ${currentPercent}%, #27272a ${currentPercent}%, #27272a 100%)`
+                    }}
+                  />
+                </div>
+              </div>
+
+              {/* Action Control Panel */}
+              <div className="flex flex-col sm:flex-row items-center justify-between gap-5 pt-2">
+                
+                {/* Play Button */}
+                <button
+                  onClick={togglePlay}
+                  type="button"
+                  disabled={loadError}
+                  aria-label={isPlaying ? "Pause Demo" : "Play Demo"}
+                  className={`w-14 h-14 rounded-full flex items-center justify-center cursor-pointer transition-all duration-300 border shadow-lg ${
+                    loadError 
+                      ? 'bg-zinc-900 border-zinc-850 text-neutral-600 cursor-not-allowed'
+                      : isPlaying 
+                        ? 'bg-purple-600 border-purple-500 text-white hover:bg-purple-500 hover:shadow-purple-600/20 hover:-translate-y-0.5'
+                        : 'bg-blue-600 border-blue-500 text-white hover:bg-blue-500 hover:shadow-blue-600/20 hover:-translate-y-0.5'
+                  }`}
+                >
+                  {isPlaying ? (
+                    <Pause className="w-6 h-6 fill-white" />
+                  ) : (
+                    <Play className="w-6 h-6 fill-white translate-x-0.5" />
+                  )}
+                </button>
+
+                {/* Volume slider & mute control */}
+                <div className="flex items-center gap-3 w-full sm:w-auto bg-zinc-950/20 border border-zinc-900/60 rounded-xl px-4 py-2.5">
+                  <button
+                    onClick={() => setIsMuted(!isMuted)}
+                    type="button"
+                    aria-label={isMuted ? "Unmute Volume" : "Mute Volume"}
+                    className="text-neutral-400 hover:text-neutral-200 transition-colors cursor-pointer"
                   >
-                    <div>
-                      <label className="block text-[10px] font-bold uppercase tracking-wider text-neutral-400 mb-1.5">
-                        Your Name
-                      </label>
-                      <input
-                        type="text"
-                        placeholder="John Doe"
-                        value={name}
-                        onChange={(e) => setName(e.target.value)}
-                        required
-                        disabled={status === 'connecting'}
-                        className="w-full px-4 py-3 rounded-xl bg-zinc-900/60 border border-zinc-800 text-sm text-white focus:outline-none focus:ring-1 focus:ring-blue-500/50 transition-colors"
-                      />
-                    </div>
-
-                    <div>
-                      <label className="block text-[10px] font-bold uppercase tracking-wider text-neutral-400 mb-1.5">
-                        Phone Number (Optional)
-                      </label>
-                      <input
-                        type="tel"
-                        placeholder="+91 XXXXX XXXXX"
-                        value={phone}
-                        onChange={(e) => setPhone(e.target.value)}
-                        disabled={status === 'connecting'}
-                        className="w-full px-4 py-3 rounded-xl bg-zinc-900/60 border border-zinc-800 text-sm text-white focus:outline-none focus:ring-1 focus:ring-blue-500/50 transition-colors"
-                      />
-                    </div>
-
-                    <div>
-                      <label className="flex text-[10px] font-bold uppercase tracking-wider text-neutral-400 mb-1.5 items-center gap-1.5">
-                        <Languages className="w-3.5 h-3.5 text-zinc-500" /> Preferred Language
-                      </label>
-                      <div className="grid grid-cols-3 gap-2">
-                        {['English', 'Hindi', 'Telugu'].map((lang) => (
-                          <button
-                            key={lang}
-                            type="button"
-                            onClick={() => setLanguage(lang)}
-                            disabled={status === 'connecting'}
-                            className={`py-2 rounded-xl text-xs font-semibold border transition-all duration-200 ${
-                              language === lang
-                                ? 'bg-blue-600/10 border-blue-500/50 text-blue-400 shadow-inner'
-                                : 'bg-zinc-900/40 border-zinc-850 text-neutral-400 hover:border-zinc-700 hover:text-white'
-                            }`}
-                          >
-                            {lang}
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-
-                    {status === 'error' && errorMsg && (
-                      <div className="flex items-start gap-2 p-3.5 rounded-xl bg-red-500/5 border border-red-500/20 text-red-400 text-xs">
-                        <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
-                        <span>{errorMsg}</span>
-                      </div>
+                    {isMuted || volume === 0 ? (
+                      <VolumeX className="w-4 h-4 text-red-400" />
+                    ) : (
+                      <Volume2 className="w-4 h-4 text-blue-400" />
                     )}
+                  </button>
+                  <input
+                    type="range"
+                    min="0"
+                    max="1"
+                    step="0.01"
+                    value={volume}
+                    onChange={(e) => {
+                      setVolume(parseFloat(e.target.value));
+                      setIsMuted(false);
+                    }}
+                    aria-label="Volume slider"
+                    className="w-24 h-1 rounded-lg bg-zinc-800 appearance-none cursor-pointer accent-blue-500 focus:outline-none"
+                    style={{
+                      background: `linear-gradient(to right, #3b82f6 0%, #3b82f6 ${isMuted ? 0 : volume * 100}%, #27272a ${isMuted ? 0 : volume * 100}%, #27272a 100%)`
+                    }}
+                  />
+                </div>
 
-                    <button
-                      type="submit"
-                      disabled={status === 'connecting'}
-                      className="w-full inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl font-bold text-sm tracking-wide text-white bg-linear-to-r from-blue-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 transition-all duration-300 shadow-lg shadow-blue-500/15"
-                    >
-                      {status === 'connecting' ? (
-                        <>
-                          <Loader2 className="w-4 h-4 animate-spin" />
-                          Initializing Voice Assistant...
-                        </>
-                      ) : (
-                        <>
-                          <PhoneCall className="w-4 h-4" />
-                          Start Voice Demo
-                        </>
-                      )}
-                    </button>
-                  </motion.form>
-                ) : (
-                  // Active Connection View (Controls)
+              </div>
+
+              {/* Missing Audio File Fallback Notice */}
+              <AnimatePresence>
+                {loadError && (
                   <motion.div
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -10 }}
-                    className="flex flex-col items-center justify-center p-6 bg-zinc-950/40 border border-zinc-900 rounded-2xl space-y-6"
+                    initial={{ opacity: 0, height: 0 }}
+                    animate={{ opacity: 1, height: 'auto' }}
+                    exit={{ opacity: 0, height: 0 }}
+                    className="flex items-center gap-2 p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-400 text-xs font-medium"
                   >
-                    {/* Animated Pulsing Voice Rings */}
-                    <div className="relative flex items-center justify-center w-24 h-24">
-                      <motion.div
-                        className="absolute inset-0 rounded-full bg-blue-500/10 border border-blue-500/20"
-                        animate={{ scale: [1, 1.4, 1], opacity: [0.6, 0, 0.6] }}
-                        transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
-                      />
-                      <motion.div
-                        className="absolute inset-2 rounded-full bg-purple-500/10 border border-purple-500/20"
-                        animate={{ scale: [1, 1.25, 1], opacity: [0.5, 0, 0.5] }}
-                        transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut', delay: 0.5 }}
-                      />
-                      <div className="relative z-10 w-16 h-16 rounded-full bg-linear-to-tr from-blue-600 to-purple-600 border border-white/10 flex items-center justify-center text-white shadow-xl shadow-blue-500/10">
-                        <Mic className="w-6 h-6 animate-pulse" />
-                      </div>
-                    </div>
-
-                    <div className="text-center">
-                      <h4 className="font-bold text-white text-sm">VisionX AI Agent</h4>
-                      <p className="text-xs text-neutral-500 mt-1 capitalize">Speaking in {language}</p>
-                    </div>
-
-                    {/* Mute and End controls */}
-                    <div className="flex gap-4">
-                      <button
-                        onClick={handleToggleMute}
-                        className={`p-3 rounded-full border transition-colors cursor-pointer ${
-                          isMuted
-                            ? 'bg-red-500/10 border-red-500/30 text-red-400 hover:bg-red-500/20'
-                            : 'bg-zinc-900 border-zinc-800 text-neutral-400 hover:text-white hover:bg-zinc-800'
-                        }`}
-                        title={isMuted ? 'Unmute microphone' : 'Mute microphone'}
-                      >
-                        {isMuted ? <MicOff className="w-5 h-5" /> : <Mic className="w-5 h-5" />}
-                      </button>
-
-                      <button
-                        onClick={handleStopSession}
-                        className="p-3 rounded-full bg-red-650 hover:bg-red-600 border border-red-500/10 text-white transition-colors cursor-pointer"
-                        title="End call session"
-                      >
-                        <Square className="w-5 h-5 fill-white" />
-                      </button>
-                    </div>
+                    <span>Voice demo is currently unavailable. The audio file is loading or could not be found.</span>
                   </motion.div>
                 )}
               </AnimatePresence>
-            </div>
 
-            {/* Live Streaming Transcript Column */}
-            <div className="lg:col-span-7 flex flex-col h-85 bg-zinc-950/20 border border-zinc-900 rounded-2xl overflow-hidden">
-              <div className="flex items-center justify-between border-b border-zinc-900 bg-zinc-950/60 px-4 py-3 text-xs font-bold text-neutral-400 tracking-wider">
-                <div className="flex items-center gap-1.5">
-                  <MessageSquare className="w-4 h-4 text-zinc-500" />
-                  <span>LIVE TRANSCRIPT</span>
-                </div>
-                {transcript.length > 0 && (
-                  <button
-                    onClick={copyTranscript}
-                    className="inline-flex items-center gap-1 text-[10px] text-zinc-500 hover:text-white transition-colors cursor-pointer"
-                  >
-                    {copied ? (
-                      <>
-                        <Check className="w-3 h-3 text-emerald-400" />
-                        <span className="text-emerald-400">Copied</span>
-                      </>
-                    ) : (
-                      <>
-                        <Clipboard className="w-3 h-3" />
-                        <span>Copy</span>
-                      </>
-                    )}
-                  </button>
-                )}
-              </div>
-
-              {/* Conversation transcript feed */}
-              <div className="flex-1 p-4 overflow-y-auto space-y-4">
-                {transcript.length === 0 ? (
-                  <div className="h-full flex flex-col items-center justify-center text-center text-zinc-600">
-                    <MessageSquare className="w-10 h-10 stroke-1 mb-2" />
-                    <p className="text-xs">
-                      {status === 'connecting'
-                        ? 'Connecting and preparing agent transcript...'
-                        : status === 'active'
-                        ? 'Audio link connected. Start speaking!'
-                        : 'Your conversation transcript will stream here in real-time.'}
-                    </p>
-                  </div>
-                ) : (
-                  transcript.map((item, idx) => (
-                    <motion.div
-                      key={idx}
-                      initial={{ opacity: 0, y: 5 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      className={`flex flex-col ${item.sender === 'user' ? 'items-end' : 'items-start'}`}
-                    >
-                      <div className="flex items-center gap-1.5 mb-1">
-                        <span className="text-[9px] font-bold text-neutral-600 uppercase tracking-widest">
-                          {item.sender === 'user' ? 'You' : 'VisionX AI'}
-                        </span>
-                        <span className="text-[8px] text-neutral-600">{item.timestamp}</span>
-                      </div>
-                      <div
-                        className={`max-w-xs md:max-w-md px-3.5 py-2.5 rounded-2xl text-xs leading-relaxed ${
-                          item.sender === 'user'
-                            ? 'bg-blue-600/10 border border-blue-500/20 text-neutral-200 rounded-tr-none'
-                            : 'bg-zinc-900/60 border border-zinc-800 text-neutral-300 rounded-tl-none'
-                        }`}
-                      >
-                        {item.text}
-                      </div>
-                    </motion.div>
-                  ))
-                )}
-                <div ref={transcriptEndRef} />
-              </div>
             </div>
           </div>
+
+          {/* Trust/Value bullet grid */}
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 border-t border-zinc-900 pt-8 mt-8 text-center sm:text-left">
+            <div className="flex flex-col items-center sm:items-start gap-1">
+              <span className="p-1 rounded-lg bg-zinc-950 text-blue-500 border border-zinc-850 shrink-0">
+                <Bot className="w-3.5 h-3.5" />
+              </span>
+              <span className="text-xs font-bold text-white mt-1">Natural Conversations</span>
+            </div>
+            
+            <div className="flex flex-col items-center sm:items-start gap-1">
+              <span className="p-1 rounded-lg bg-zinc-950 text-purple-500 border border-zinc-850 shrink-0">
+                <Clock className="w-3.5 h-3.5" />
+              </span>
+              <span className="text-xs font-bold text-white mt-1">24/7 Availability</span>
+            </div>
+
+            <div className="flex flex-col items-center sm:items-start gap-1">
+              <span className="p-1 rounded-lg bg-zinc-950 text-emerald-500 border border-zinc-850 shrink-0">
+                <ShieldCheck className="w-3.5 h-3.5" />
+              </span>
+              <span className="text-xs font-bold text-white mt-1">Telugu • Hindi • English</span>
+            </div>
+
+            <div className="flex flex-col items-center sm:items-start gap-1">
+              <span className="p-1 rounded-lg bg-zinc-950 text-amber-500 border border-zinc-850 shrink-0">
+                <Zap className="w-3.5 h-3.5" />
+              </span>
+              <span className="text-xs font-bold text-white mt-1">AI Lead Qualification</span>
+            </div>
+          </div>
+
+          {/* CTA Button Block */}
+          <div className="flex justify-center mt-10">
+            <a
+              href="#contact"
+              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl bg-linear-to-r from-blue-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 text-white font-bold text-sm tracking-wide transition-all duration-200 shadow-lg shadow-blue-600/10 hover:shadow-blue-500/20 hover:-translate-y-0.5 cursor-pointer"
+            >
+              <span>Talk to VisionX</span>
+              <ArrowRight className="w-4 h-4" />
+            </a>
+          </div>
+
         </div>
       </div>
     </div>

@@ -8,6 +8,14 @@ import { getWhatsAppLink } from '@/lib/constants';
 import { Check } from 'lucide-react';
 
 export function Hero() {
+  const handleQuoteClick = (e: React.MouseEvent) => {
+    e.preventDefault();
+    const contactSection = document.getElementById('contact');
+    if (contactSection) {
+      contactSection.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
   const handleExploreClick = (e: React.MouseEvent) => {
     e.preventDefault();
     const portfolioSection = document.getElementById('portfolio');
@@ -82,12 +90,11 @@ export function Hero() {
             className="mt-8 flex flex-col sm:flex-row gap-4 relative z-20"
           >
             <a
-              href={getWhatsAppLink("lead")}
-              target="_blank"
-              rel="noopener noreferrer"
+              href="#contact"
+              onClick={handleQuoteClick}
               className="inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold transition-all duration-200 transform hover:scale-[1.02] shadow-lg shadow-blue-500/25 hover:shadow-blue-500/35 cursor-pointer text-center"
             >
-              Start Your Project
+              Get Free Quote
             </a>
             <a
               href="#portfolio"
