@@ -16,9 +16,11 @@ export function BrandReveal() {
     const hasPlayed = sessionStorage.getItem('tg_v2_reveal_played');
     if (hasPlayed) return;
 
-    setVisible(true);
+    const showTimer = setTimeout(() => {
+      setVisible(true);
+    }, 0);
 
-    const timer = setTimeout(() => {
+    const hideTimer = setTimeout(() => {
       setVisible(false);
       try {
         sessionStorage.setItem('tg_v2_reveal_played', 'true');
@@ -27,7 +29,10 @@ export function BrandReveal() {
       }
     }, 1800);
 
-    return () => clearTimeout(timer);
+    return () => {
+      clearTimeout(showTimer);
+      clearTimeout(hideTimer);
+    };
   }, []);
 
   return (
@@ -90,3 +95,4 @@ export function BrandReveal() {
     </AnimatePresence>
   );
 }
+

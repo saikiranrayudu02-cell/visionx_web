@@ -135,6 +135,27 @@ body {
   -webkit-text-fill-color: transparent;
 }
 
+/* Spinner Loader */
+.loader {
+  width: 32px;
+  height: 32px;
+  border: 2px solid rgba(255, 255, 255, 0.08);
+  border-bottom-color: #b6ff00;
+  border-radius: 50%;
+  display: inline-block;
+  box-sizing: border-box;
+  animation: rotation 1s linear infinite;
+}
+
+@keyframes rotation {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
 /* Restrained Electric Lime Glow */
 .lime-glow {
   box-shadow: 0 0 35px rgba(182, 255, 0, 0.14);

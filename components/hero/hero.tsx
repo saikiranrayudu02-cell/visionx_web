@@ -4,7 +4,7 @@ import React, { useRef } from 'react';
 import Link from 'next/link';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { ArrowUpRight, ArrowRight } from 'lucide-react';
-import { TgMonogram } from './tg-monogram';
+import { SplineScene } from '@/components/ui/splite';
 
 export function Hero() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -142,14 +142,27 @@ export function Hero() {
           </motion.div>
         </div>
 
-        {/* Right Column: Signature Futuristic Sculptural TG Monogram */}
+        {/* Right Column: Single Interactive 3D Robot Canvas */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.92, filter: 'blur(8px)' }}
-          animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
-          transition={{ duration: 0.8, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
-          className="w-full lg:w-1/2 flex items-center justify-center order-1 lg:order-2"
+          initial={{ opacity: 0, scale: 0.95 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+          className="w-full lg:w-1/2 h-[420px] sm:h-[500px] lg:h-[620px] relative flex items-center justify-center order-1 lg:order-2 select-none"
         >
-          <TgMonogram />
+          {/* Ambient Green Atmosphere */}
+          <div className="absolute inset-0 rounded-full bg-gradient-to-tr from-[#172600]/30 via-[#B6FF00]/10 to-transparent blur-[80px] pointer-events-none" />
+
+          {/* Interactive Spline Robot Canvas */}
+          <div className="w-full h-full relative z-10 flex items-center justify-center">
+            <SplineScene
+              scene="https://prod.spline.design/kZDDjO5HuC9GJUM2/scene.splinecode"
+              className="w-full h-full object-cover"
+            />
+          </div>
+
+          {/* Smooth Edge Blend Gradients */}
+          <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-transparent to-transparent pointer-events-none lg:hidden z-20" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#050505] via-transparent to-transparent pointer-events-none hidden lg:block z-20" />
         </motion.div>
       </motion.div>
     </section>
