@@ -31,6 +31,8 @@ export const metadata: Metadata = {
   publisher: SITE_CONFIG.name,
   keywords: [
     "Techie Guys Technologies",
+    "Techie Guys",
+    "TechieGuys",
     "custom website development",
     "Next.js web application development",
     "e-commerce store development",
@@ -45,7 +47,7 @@ export const metadata: Metadata = {
     url: SITE_URL,
     siteName: SITE_CONFIG.name,
     type: "website",
-    locale: "en_US",
+    locale: "en_IN",
   },
   twitter: {
     card: "summary_large_image",

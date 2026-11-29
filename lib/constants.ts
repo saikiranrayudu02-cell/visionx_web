@@ -1,4 +1,4 @@
-const rawSiteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://techieguys.tech";
+const rawSiteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.techieguys.in";
 export const SITE_URL = rawSiteUrl.replace(/\/+$/, "");
 
 export const SITE_CONFIG = {

@@ -13,7 +13,7 @@ export function getOrganizationSchema() {
     '@type': ['Organization', 'ProfessionalService'],
     '@id': `${SITE_URL}/#organization`,
     name: SITE_CONFIG.name,
-    alternateName: SITE_CONFIG.shortName,
+    alternateName: [SITE_CONFIG.shortName, 'TechieGuys', 'techieguys.in'],
     url: SITE_URL,
     logo: `${SITE_URL}/opengraph-image`,
     description: SITE_CONFIG.description,
@@ -54,7 +54,7 @@ export function getWebSiteSchema() {
     '@id': `${SITE_URL}/#website`,
     url: SITE_URL,
     name: SITE_CONFIG.name,
-    alternateName: SITE_CONFIG.shortName,
+    alternateName: [SITE_CONFIG.shortName, 'TechieGuys', 'techieguys.in'],
     description: SITE_CONFIG.description,
     inLanguage: 'en',
     publisher: {

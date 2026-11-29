@@ -86,7 +86,7 @@ export default async function Image() {
           }}
         >
           <span>Next.js • TypeScript • Tailwind CSS • AI Automation</span>
-          <span>techieguys.tech</span>
+          <span>www.techieguys.in</span>
         </div>
       </div>
     ),

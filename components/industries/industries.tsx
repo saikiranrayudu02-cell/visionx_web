@@ -104,7 +104,7 @@ export function Industries() {
                     <span className="w-2.5 h-2.5 rounded-full bg-zinc-800" />
                     <span className="w-2.5 h-2.5 rounded-full bg-zinc-800" />
                     <span className="w-2.5 h-2.5 rounded-full bg-zinc-800" />
-                    <span className="text-[10px] text-zinc-500 font-mono ml-4">https://techieguys.tech/preview/{activeIndustry.id}</span>
+                    <span className="text-[10px] text-zinc-500 font-mono ml-4">https://www.techieguys.in/preview/{activeIndustry.id}</span>
                   </div>
 
                   {/* Mock content representation */}
