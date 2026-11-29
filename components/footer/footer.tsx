@@ -160,8 +160,13 @@ export function Footer() {
 
         {/* Oversized Signature Wordmark */}
         <div className="pt-12 pb-8 overflow-hidden select-none pointer-events-none text-center">
-          <div className="text-[clamp(3rem,13vw,11rem)] font-black tracking-tighter text-[#121212] hover:text-[#181818] transition-colors leading-none">
-            TECHIEGUYS
+          <div className="text-[clamp(3rem,13vw,11rem)] font-black tracking-tighter leading-none">
+            <span className="bg-gradient-to-b from-[#353535] via-[#222222] to-[#0D0D0D] bg-clip-text text-transparent">
+              TECHIE
+            </span>
+            <span className="bg-gradient-to-b from-[#B6FF00]/35 via-[#B6FF00]/15 to-[#172600]/20 bg-clip-text text-transparent">
+              GUYS
+            </span>
           </div>
         </div>
 
