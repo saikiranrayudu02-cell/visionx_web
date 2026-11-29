@@ -8,8 +8,8 @@ export const SITE_CONFIG = {
   description: "Techie Guys Technologies creates premium, custom websites, e-commerce platforms, custom web applications, and multilingual AI voice solutions engineered to attract customers and grow businesses online.",
   url: SITE_URL,
   email: "msimhadri984@gmail.com",
-  phone: "+91 95734 45521",
-  whatsappNumber: "+917995372451", // No spaces, include country code
+  phone: "+919573445521",
+  whatsappNumber: "+919573445521", // No spaces, include country code
   instagramUrl: "https://www.instagram.com/visionx_technologies_vx?igsh=cGM3cHhyejBocnZo",
   facebookUrl: "https://facebook.com/techieguys.tech",
   twitterUrl: "https://twitter.com/techieguys_tech",
