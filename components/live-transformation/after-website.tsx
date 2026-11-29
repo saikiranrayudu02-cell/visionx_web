@@ -3,15 +3,15 @@
 import React from 'react';
 
 /**
- * AfterWebsite — A premium, VisionX-designed version of the same restaurant.
+ * AfterWebsite — A premium, Techie Guys-designed version of the same restaurant.
  * Built with HTML/CSS for responsiveness and accessibility.
  * Uses modern design patterns to create an immediately obvious transformation.
  */
 export function AfterWebsite() {
   return (
-    <div className="w-full h-full bg-[#0a0a0f] text-white overflow-hidden select-none pointer-events-none" style={{ fontFamily: 'system-ui, -apple-system, sans-serif' }}>
+    <div aria-hidden="true" className="w-full h-full bg-[#0a0a0f] text-white overflow-hidden select-none pointer-events-none" style={{ fontFamily: 'system-ui, -apple-system, sans-serif' }}>
       {/* Modern Navbar */}
-      <nav className="px-4 py-2.5 flex items-center justify-between border-b border-white/5 bg-[#0a0a0f]/90 backdrop-blur-sm">
+      <div className="px-4 py-2.5 flex items-center justify-between border-b border-white/5 bg-[#0a0a0f]/90 backdrop-blur-sm">
         <span className="text-[11px] sm:text-xs font-bold tracking-[0.2em] uppercase bg-linear-to-r from-amber-300 to-orange-400 bg-clip-text text-transparent">
           Classic
         </span>
@@ -25,7 +25,7 @@ export function AfterWebsite() {
             Reserve
           </span>
         </div>
-      </nav>
+      </div>
 
       {/* Premium Hero */}
       <div className="relative px-5 py-6 sm:py-8">
@@ -36,19 +36,19 @@ export function AfterWebsite() {
           <div className="text-[7px] sm:text-[8px] text-amber-400/80 uppercase tracking-[0.3em] mb-2 font-medium">
             A Taste Worth Remembering
           </div>
-          <h1 className="text-base sm:text-xl font-bold leading-tight mb-2 bg-linear-to-b from-white to-zinc-400 bg-clip-text text-transparent">
+          <p className="text-base sm:text-xl font-bold leading-tight mb-2 bg-linear-to-b from-white to-zinc-400 bg-clip-text text-transparent">
             Authentic Food.
             <br />
             <span className="bg-linear-to-r from-amber-300 to-orange-400 bg-clip-text text-transparent">
               Modern Experience.
             </span>
-          </h1>
+          </p>
           <p className="text-[8px] sm:text-[10px] text-zinc-500 max-w-60 mx-auto leading-relaxed mb-4">
             Where tradition meets contemporary elegance. Every dish tells a story.
           </p>
-          <button className="bg-linear-to-r from-amber-500 to-orange-500 text-black text-[8px] sm:text-[10px] font-bold px-5 py-1.5 rounded-full cursor-default uppercase tracking-wider shadow-lg shadow-amber-500/20">
+          <span className="inline-block bg-linear-to-r from-amber-500 to-orange-500 text-black text-[8px] sm:text-[10px] font-bold px-5 py-1.5 rounded-full cursor-default uppercase tracking-wider shadow-lg shadow-amber-500/20">
             Reserve a Table
-          </button>
+          </span>
         </div>
       </div>
 
@@ -82,7 +82,7 @@ export function AfterWebsite() {
 
       {/* Modern Footer */}
       <div className="px-4 py-2 border-t border-white/5 flex items-center justify-between">
-        <span className="text-[6px] sm:text-[7px] text-zinc-600">© 2025 Classic — Designed by VisionX</span>
+        <span className="text-[6px] sm:text-[7px] text-zinc-600">© 2025 Classic — Designed by Techie Guys</span>
         <div className="flex gap-2">
           {['IG', 'FB', 'G'].map((s) => (
             <span key={s} className="text-[6px] sm:text-[7px] text-zinc-600 border border-white/5 rounded-full w-4 h-4 flex items-center justify-center cursor-default">

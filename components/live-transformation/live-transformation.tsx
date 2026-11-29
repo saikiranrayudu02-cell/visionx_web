@@ -15,7 +15,7 @@ const TransformationScene = dynamic(
 
 // Custom WhatsApp message for this feature's CTA
 const transformationWhatsAppUrl = `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(
-  `Hi VisionX Technologies 👋\n\nI just explored your Before → After website transformation and I'm interested in building or transforming a website for my business.\n\nBusiness Type: \nCurrent Website: \nMain Requirement: `
+  `Hi Techie Guys Technologies 👋\n\nI just explored your Before → After website transformation and I'm interested in building or transforming a website for my business.\n\nBusiness Type: \nCurrent Website: \nMain Requirement: `
 )}`;
 
 export function LiveTransformation() {
@@ -55,7 +55,7 @@ export function LiveTransformation() {
         >
           From Ordinary
           <br />
-          <span className="text-gradient-primary">To VisionX.</span>
+          <span className="text-gradient-primary">To Techie Guys.</span>
         </motion.h2>
 
         <motion.p

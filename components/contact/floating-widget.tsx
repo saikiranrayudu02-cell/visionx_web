@@ -1,12 +1,15 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Phone, ArrowUpRight } from 'lucide-react';
 import { getWhatsAppLink, getPhoneLink } from '@/lib/constants';
 import Image from 'next/image';
 
 export function FloatingWidget() {
+  const router = useRouter();
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
@@ -28,6 +31,8 @@ export function FloatingWidget() {
     const contactSection = document.getElementById('contact');
     if (contactSection) {
       contactSection.scrollIntoView({ behavior: 'smooth' });
+    } else {
+      router.push('/#contact');
     }
   };
 
@@ -51,7 +56,7 @@ export function FloatingWidget() {
             >
               <Image 
                 src="/whatsapp.png" 
-                alt="WhatsApp" 
+                alt="Chat with Techie Guys on WhatsApp" 
                 fill
                 sizes="56px"
                 className="object-contain"
@@ -80,7 +85,7 @@ export function FloatingWidget() {
             >
               <Image 
                 src="/whatsapp.png" 
-                alt="WhatsApp" 
+                alt="" 
                 width={16} 
                 height={16}
                 className="w-4 h-4 object-contain brightness-0 invert" 
@@ -98,14 +103,14 @@ export function FloatingWidget() {
             </a>
 
             {/* Scroll to Contact Form */}
-            <a
-              href="#contact"
+            <Link
+              href="/#contact"
               onClick={handleStartProjectClick}
               className="flex-1 inline-flex items-center justify-center gap-1.5 py-3 rounded-xl bg-blue-600 text-white font-bold text-xs transition-colors cursor-pointer"
             >
               <span>Start Project</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
-            </a>
+            </Link>
           </motion.div>
         </>
       )}

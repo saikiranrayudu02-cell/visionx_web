@@ -257,7 +257,7 @@ function ExperienceResult({
       >
         <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-950/30 border border-blue-500/20 text-[10px] font-semibold text-blue-400 tracking-wider uppercase mb-4">
           <Sparkles className="w-3 h-3" />
-          YOUR VISIONX PLAN
+          YOUR TECHIE GUYS PLAN
         </div>
         <h3 className="text-2xl sm:text-3xl font-extrabold text-white mb-2">
           Here&apos;s what we&apos;d recommend

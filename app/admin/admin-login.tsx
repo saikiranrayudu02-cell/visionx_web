@@ -38,7 +38,7 @@ export function AdminLogin() {
       >
         <div className="text-center mb-8">
           <span className="text-xl font-extrabold tracking-wider text-white">
-            VISION<span className="text-blue-500">X</span>
+            TECHIE<span className="text-blue-500"> GUYS</span>
           </span>
           <h2 className="mt-4 text-2xl font-bold tracking-tight text-white font-sans">
             Admin Portal Access

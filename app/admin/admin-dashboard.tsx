@@ -901,14 +901,14 @@ export function AdminDashboard({
             {!sidebarCollapsed ? (
               <div className="flex items-center gap-2">
                 <span className="text-lg font-extrabold tracking-wider text-white">
-                  VISION<span className="text-blue-500">X</span>
+                  TECHIE<span className="text-blue-500"> GUYS</span>
                 </span>
                 <span className="px-1.5 py-0.5 rounded-md bg-blue-500/10 border border-blue-500/20 text-[9px] font-extrabold text-blue-400 font-sans">
                   CRM
                 </span>
               </div>
             ) : (
-              <span className="text-lg font-extrabold text-blue-500 mx-auto font-sans">V</span>
+              <span className="text-lg font-extrabold text-blue-500 mx-auto font-sans">TG</span>
             )}
             <button
               onClick={() => setSidebarCollapsed(!sidebarCollapsed)}
@@ -1144,7 +1144,7 @@ export function AdminDashboard({
             <h2 className="text-lg font-bold text-white capitalize">
               {activeTab.replace('voice_', 'Voice ').replace('_', ' ')}
             </h2>
-            <p className="text-[10px] text-neutral-500 mt-0.5">VisionX Technical Lead Platform</p>
+            <p className="text-[10px] text-neutral-500 mt-0.5">Techie Guys Technical Lead Platform</p>
           </div>
 
           <div className="flex items-center gap-3">
@@ -2217,7 +2217,7 @@ export function AdminDashboard({
                   <HelpCircle className="w-4 h-4 text-blue-400" /> HOW TO CONNECT OMNIDIMENSION WEBHOOK
                 </h3>
                 <p className="text-xs text-neutral-500">
-                  To synchronize post-call details (transcripts, cost metrics, audio recordings, and CRM updates) from OmniDimension to VisionX automatically:
+                  To synchronize post-call details (transcripts, cost metrics, audio recordings, and CRM updates) from OmniDimension to Techie Guys automatically:
                 </p>
                 <div className="space-y-3 bg-zinc-950/60 border border-zinc-900 rounded-xl p-4 text-xs">
                   <div>

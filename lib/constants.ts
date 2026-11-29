@@ -1,21 +1,25 @@
+const rawSiteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://techieguys.tech";
+export const SITE_URL = rawSiteUrl.replace(/\/+$/, "");
+
 export const SITE_CONFIG = {
-  name: "VisionX Technologies",
-  shortName: "VisionX",
+  name: "Techie Guys Technologies",
+  shortName: "Techie Guys",
   tagline: "We Build Digital Experiences That Grow Businesses.",
-  description: "VisionX Technologies creates premium, custom websites and powerful web applications designed to attract customers, build trust, and help businesses grow online.",
-  url: "https://visionx.tech",
+  description: "Techie Guys Technologies creates premium, custom websites, e-commerce platforms, custom web applications, and multilingual AI voice solutions engineered to attract customers and grow businesses online.",
+  url: SITE_URL,
   email: "msimhadri984@gmail.com",
   phone: "+91 95734 45521",
   whatsappNumber: "+917995372451", // No spaces, include country code
   instagramUrl: "https://www.instagram.com/visionx_technologies_vx?igsh=cGM3cHhyejBocnZo",
-  facebookUrl: "https://facebook.com/visionx.tech",
-  twitterUrl: "https://twitter.com/visionx_tech",
-  linkedinUrl: "https://linkedin.com/company/visionx-tech",
+  facebookUrl: "https://facebook.com/techieguys.tech",
+  twitterUrl: "https://twitter.com/techieguys_tech",
+  linkedinUrl: "https://linkedin.com/company/techieguys-tech",
+  languages: ["English", "Hindi", "Telugu"],
 };
 
 // Generate pre-filled WhatsApp lead-generation message link
 export const getWhatsAppLink = (messageType: "general" | "lead" = "lead") => {
-  const leadTemplate = `Hi VisionX 👋
+  const leadTemplate = `Hi Techie Guys 👋
 
 I want to build a website.
 
@@ -25,7 +29,7 @@ Main Requirement:
 Approximate Budget: 
 Expected Timeline: `;
 
-  const generalTemplate = `Hi VisionX Technologies 👋
+  const generalTemplate = `Hi Techie Guys Technologies 👋
 
 I'm interested in building a website for my business. I'd like to discuss my requirements.`;
 

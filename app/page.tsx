@@ -1,7 +1,8 @@
+import type { Metadata } from "next";
 import { Hero } from "@/components/hero/hero";
 import { Trust } from "@/components/trust/trust";
 import { Services } from "@/components/services/services";
-import { WhyVisionX } from "@/components/why-visionx/why-visionx";
+import { WhyTechieGuys } from "@/components/why-visionx/why-visionx";
 import { Portfolio } from "@/components/portfolio/portfolio";
 import { LiveTransformation } from "@/components/live-transformation/live-transformation";
 import { BuildDigitalExperience } from "@/components/digital-experience/build-digital-experience";
@@ -11,10 +12,54 @@ import { Technology } from "@/components/technology/technology";
 import { FAQ } from "@/components/faq/faq";
 import { VoiceDemo } from "@/components/contact/voice-demo";
 import { FinalCTA } from "@/components/final-cta/final-cta";
+import { JsonLd } from "@/components/seo/json-ld";
+import {
+  getFAQSchema,
+  getPortfolioListSchema,
+  getServicesItemListSchema,
+  getWebPageSchema,
+} from "@/lib/seo/schema";
+import { faqs } from "@/data/faq";
+import { services } from "@/data/services";
+import { projects } from "@/data/projects";
+import { SITE_CONFIG, SITE_URL } from "@/lib/constants";
+
+const HOME_TITLE = `${SITE_CONFIG.name} | Premium Websites, Web Apps & AI Voice Agents`;
+const HOME_DESCRIPTION =
+  "Custom business websites, high-converting e-commerce stores, full-stack Next.js web applications, online booking systems, and multilingual AI voice solutions built for modern businesses.";
+
+export const metadata: Metadata = {
+  title: {
+    absolute: HOME_TITLE,
+  },
+  description: HOME_DESCRIPTION,
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
+    url: SITE_URL,
+    type: "website",
+  },
+};
 
 export default function Home() {
   return (
     <div className="w-full flex flex-col items-center">
+      <JsonLd
+        data={[
+          getWebPageSchema({
+            path: "/",
+            name: HOME_TITLE,
+            description: HOME_DESCRIPTION,
+          }),
+          getServicesItemListSchema(services),
+          getPortfolioListSchema(projects),
+          getFAQSchema(faqs),
+        ]}
+      />
+
       {/* 1. Interactive 3D Hero */}
       <Hero />
 
@@ -25,7 +70,7 @@ export default function Home() {
       <Services />
 
       {/* 4. Differentiators Bento */}
-      <WhyVisionX />
+      <WhyTechieGuys />
 
       {/* 5. Featured Work Portfolio */}
       <Portfolio />

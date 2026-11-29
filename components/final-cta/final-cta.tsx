@@ -124,7 +124,7 @@ export function FinalCTA() {
                       {channel.name === "WhatsApp Us" ? (
                         <Image 
                           src="/whatsapp.png" 
-                          alt="WhatsApp" 
+                          alt="Chat with Techie Guys on WhatsApp" 
                           width={18} 
                           height={18}
                           className="w-4.5 h-4.5 object-contain"

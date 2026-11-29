@@ -13,7 +13,7 @@ export function Industries() {
   const activeIndustry = industries.find((ind) => ind.id === activeId) || industries[0];
 
   return (
-    <section className="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 overflow-hidden">
+    <section id="industries" className="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 overflow-hidden scroll-mt-20">
       {/* Background ambient light */}
       <div className="absolute top-1/2 right-0 w-96 h-96 bg-purple-500/5 rounded-full blur-[120px] pointer-events-none" />
 
@@ -104,7 +104,7 @@ export function Industries() {
                     <span className="w-2.5 h-2.5 rounded-full bg-zinc-800" />
                     <span className="w-2.5 h-2.5 rounded-full bg-zinc-800" />
                     <span className="w-2.5 h-2.5 rounded-full bg-zinc-800" />
-                    <span className="text-[10px] text-zinc-500 font-mono ml-4">https://visionx.tech/preview/{activeIndustry.id}</span>
+                    <span className="text-[10px] text-zinc-500 font-mono ml-4">https://techieguys.tech/preview/{activeIndustry.id}</span>
                   </div>
 
                   {/* Mock content representation */}
@@ -139,7 +139,7 @@ export function Industries() {
                     Need a website for your <span className="text-white font-medium">{activeIndustry.name.toLowerCase()}</span> business?
                   </div>
                   <a
-                    href={`https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(`Hi VisionX 👋 I'm interested in building a website for a business in the ${activeIndustry.name} industry.`)}`}
+                    href={`https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(`Hi Techie Guys 👋 I'm interested in building a website for a business in the ${activeIndustry.name} industry.`)}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center justify-center gap-1.5 px-4.5 py-2.5 text-xs font-semibold rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 hover:border-zinc-700 text-white transition-all cursor-pointer text-center"

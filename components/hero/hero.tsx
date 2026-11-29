@@ -79,7 +79,7 @@ export function Hero() {
             transition={{ duration: 0.6, delay: 0.3 }}
             className="mt-6 text-base sm:text-lg text-neutral-400 max-w-xl leading-relaxed"
           >
-            VisionX Technologies creates premium websites and powerful web applications designed to attract customers, build trust and help businesses grow online.
+            Techie Guys Technologies creates premium websites and powerful web applications designed to attract customers, build trust and help businesses grow online.
           </motion.p>
 
           {/* Action CTAs */}

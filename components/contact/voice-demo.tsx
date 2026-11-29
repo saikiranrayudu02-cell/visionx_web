@@ -1,13 +1,14 @@
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
+import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Sparkles, Play, Pause, Volume2, VolumeX, ArrowRight, Bot, Clock, ShieldCheck, Zap } from 'lucide-react';
 
 const audioSources = {
-  telugu: '/audio/visionx-telugu-demo.mp3',
-  hindi: '/audio/visionx-hindi-demo.mp3',
-  english: '/audio/visionx-english-demo.mp3',
+  telugu: '/audio/techieguys-telugu-demo.mp3',
+  hindi: '/audio/techieguys-hindi-demo.mp3',
+  english: '/audio/techieguys-english-demo.mp3',
 };
 
 const languages = [
@@ -134,7 +135,7 @@ export function VoiceDemo() {
   const currentPercent = displayDuration > 0 ? (displayCurrentTime / displayDuration) * 100 : 0;
 
   return (
-    <div className="w-full max-w-4xl mx-auto my-16 px-4">
+    <section id="voice-demo" className="w-full max-w-4xl mx-auto my-16 px-4 scroll-mt-20">
       {/* Wave animation injected helper styles */}
       <style>{`
         @keyframes bounce-wave {
@@ -153,7 +154,7 @@ export function VoiceDemo() {
           AI AUDIO PREVIEW
         </div>
         <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-          Experience VisionX AI Voice
+          Experience Techie Guys AI Voice
         </h2>
         <p className="text-sm text-neutral-400 mt-2 max-w-lg mx-auto">
           Listen to how our AI Voice Agent naturally communicates with customers.
@@ -203,7 +204,7 @@ export function VoiceDemo() {
               </div>
 
               <div className="text-center z-10 mb-6">
-                <h4 className="text-base font-bold text-white tracking-wide">VisionX AI Agent</h4>
+                <h3 className="text-base font-bold text-white tracking-wide">Techie Guys AI Agent</h3>
                 <p className="text-xs text-blue-400 font-semibold capitalize mt-0.5">{selectedLang} Voice Demo</p>
               </div>
 
@@ -358,17 +359,17 @@ export function VoiceDemo() {
 
           {/* CTA Button Block */}
           <div className="flex justify-center mt-10">
-            <a
-              href="#contact"
+            <Link
+              href="/#contact"
               className="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl bg-linear-to-r from-blue-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 text-white font-bold text-sm tracking-wide transition-all duration-200 shadow-lg shadow-blue-600/10 hover:shadow-blue-500/20 hover:-translate-y-0.5 cursor-pointer"
             >
-              <span>Talk to VisionX</span>
+              <span>Talk to Techie Guys</span>
               <ArrowRight className="w-4 h-4" />
-            </a>
+            </Link>
           </div>
 
         </div>
       </div>
-    </div>
+    </section>
   );
 }

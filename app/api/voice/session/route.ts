@@ -54,7 +54,7 @@ export async function POST(req: NextRequest) {
       name: name || 'Web Visitor',
       email: email || '',
       lead_id: leadId,
-      requirement: requirement || 'VisionX Web Demo Call',
+      requirement: requirement || 'Techie Guys Web Demo Call',
       preferred_language: language || 'English',
       source: 'WEB_DEMO',
     };

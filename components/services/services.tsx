@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import Link from 'next/link';
 import { motion } from 'framer-motion';
 import * as Icons from 'lucide-react';
 import { Card } from '@/components/ui/card';
@@ -57,6 +58,15 @@ export function Services() {
         >
           From a simple business website to a complete custom web application, we build digital products structured entirely around your corporate goals.
         </motion.p>
+        <div className="mt-6">
+          <Link
+            href="/services"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-400 hover:text-blue-300 transition-colors"
+          >
+            <span>Explore Full Service Catalog</span>
+            <Icons.ArrowRight className="w-3.5 h-3.5" />
+          </Link>
+        </div>
       </div>
 
       {/* Grid of services */}
@@ -105,16 +115,25 @@ export function Services() {
                   </ul>
                 </div>
 
-                {/* CTA Button */}
-                <a
-                  href={waUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-zinc-900 border border-zinc-800 hover:border-zinc-700 hover:bg-zinc-800 hover:text-white text-zinc-300 text-sm font-semibold transition-all duration-200 cursor-pointer"
-                >
-                  <span>{service.ctaText}</span>
-                  <Icons.ArrowUpRight className="w-4 h-4 text-blue-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200" />
-                </a>
+                {/* CTA Actions */}
+                <div className="space-y-2.5">
+                  <a
+                    href={waUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-zinc-900 border border-zinc-800 hover:border-zinc-700 hover:bg-zinc-800 hover:text-white text-zinc-300 text-sm font-semibold transition-all duration-200 cursor-pointer"
+                  >
+                    <span>{service.ctaText}</span>
+                    <Icons.ArrowUpRight className="w-4 h-4 text-blue-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200" />
+                  </a>
+                  <Link
+                    href={`/services/${service.id}`}
+                    className="w-full inline-flex items-center justify-center gap-1.5 py-2 text-xs font-medium text-neutral-400 hover:text-blue-400 transition-colors"
+                  >
+                    <span>Explore {service.title} Details</span>
+                    <Icons.ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
+                </div>
               </Card>
             </motion.div>
           );

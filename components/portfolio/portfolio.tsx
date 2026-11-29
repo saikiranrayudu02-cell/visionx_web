@@ -70,7 +70,7 @@ export function Portfolio() {
       >
         {projects.map((project: Project) => {
           // Prefilled message for project inquiries
-          const inquiryMessage = `Hi VisionX 👋 I was viewing your project "${project.title}" (${project.category}) and I'd like to build a similar website for my business.`;
+          const inquiryMessage = `Hi Techie Guys 👋 I was viewing your project "${project.title}" (${project.category}) and I'd like to build a similar website for my business.`;
           const ctaUrl = project.url || `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(inquiryMessage)}`;
 
           return (
@@ -81,7 +81,7 @@ export function Portfolio() {
                   {/* Project Image */}
                   <Image
                     src={project.image}
-                    alt={project.title}
+                    alt={project.altText || `${project.title} — ${project.category} web showcase`}
                     fill
                     sizes="(max-width: 768px) 100vw, 50vw"
                     className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"

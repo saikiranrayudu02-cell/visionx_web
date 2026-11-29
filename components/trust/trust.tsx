@@ -53,7 +53,7 @@ export function Trust() {
   };
 
   return (
-    <section className="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 overflow-hidden">
+    <section id="trust" className="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 overflow-hidden scroll-mt-20">
       {/* Background glow strip */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-150 h-87.5 bg-blue-500/5 rounded-full blur-[150px] pointer-events-none" />
 
@@ -75,7 +75,7 @@ export function Trust() {
           transition={{ duration: 0.6, delay: 0.15 }}
           className="mt-4 text-base sm:text-lg text-neutral-400 leading-relaxed"
         >
-          VisionX combines strategy, design, and technology to create digital experiences that don&apos;t just look good — they help businesses make a stronger first impression.
+          Techie Guys combines strategy, design, and technology to create digital experiences that don&apos;t just look good — they help businesses make a stronger first impression.
         </motion.p>
       </div>
 

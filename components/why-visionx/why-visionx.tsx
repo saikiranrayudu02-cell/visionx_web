@@ -5,7 +5,7 @@ import { motion } from 'framer-motion';
 import { Eye, Code, Smartphone, Rocket, MessageSquare, HeartHandshake } from 'lucide-react';
 import { Card } from '@/components/ui/card';
 
-export function WhyVisionX() {
+export function WhyTechieGuys() {
   const points = [
     {
       num: "01",
@@ -73,7 +73,7 @@ export function WhyVisionX() {
   };
 
   return (
-    <section id="why-visionx" className="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 scroll-mt-20">
+    <section id="why-techie-guys" className="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 scroll-mt-20">
       {/* Background ambient light */}
       <div className="absolute top-1/2 left-0 w-80 h-80 bg-blue-500/5 rounded-full blur-[100px] pointer-events-none" />
 
@@ -95,7 +95,7 @@ export function WhyVisionX() {
           transition={{ duration: 0.6 }}
           className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight"
         >
-          Why Businesses Choose VisionX
+          Why Businesses Choose Techie Guys
         </motion.h2>
         <motion.p
           initial={{ opacity: 0, y: 20 }}
@@ -168,4 +168,5 @@ export function WhyVisionX() {
     </section>
   );
 }
-export default WhyVisionX;
+export default WhyTechieGuys;
+export const WhyVisionX = WhyTechieGuys;

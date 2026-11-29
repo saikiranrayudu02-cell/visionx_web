@@ -1,4 +1,5 @@
 import React from 'react';
+import type { Metadata } from 'next';
 import { cookies } from 'next/headers';
 import { db } from '@/lib/db';
 import { listAgents, listPhoneNumbers } from '@/lib/omnidimension/client';
@@ -6,6 +7,20 @@ import { AdminDashboard } from './admin-dashboard';
 import { AdminLogin } from './admin-login';
 
 export const dynamic = 'force-dynamic';
+
+export const metadata: Metadata = {
+  title: 'Admin Portal',
+  description: 'Internal CRM and voice agent management portal.',
+  robots: {
+    index: false,
+    follow: false,
+    nocache: true,
+    googleBot: {
+      index: false,
+      follow: false,
+    },
+  },
+};
 
 export default async function AdminPage() {
   const cookieStore = await cookies();

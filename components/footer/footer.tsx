@@ -1,21 +1,36 @@
 'use client';
 
 import React from 'react';
+import Link from 'next/link';
+import { usePathname, useRouter } from 'next/navigation';
 import { SITE_CONFIG, getWhatsAppLink, getEmailLink, getPhoneLink } from '@/lib/constants';
+import { services } from '@/data/services';
 import { Phone, Mail, Instagram, ArrowUp } from 'lucide-react';
 import Image from 'next/image';
 
 export function Footer() {
+  const pathname = usePathname();
+  const router = useRouter();
+
   const handleScrollTop = (e: React.MouseEvent) => {
-    e.preventDefault();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (pathname === '/') {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   };
 
-  const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
-    e.preventDefault();
-    const element = document.querySelector(href);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
+  const handleHashLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    if (href.startsWith('/#')) {
+      e.preventDefault();
+      const hash = href.slice(1);
+      if (pathname === '/') {
+        const element = document.querySelector(hash);
+        if (element) {
+          element.scrollIntoView({ behavior: 'smooth' });
+        }
+      } else {
+        router.push(href);
+      }
     }
   };
 
@@ -27,50 +42,72 @@ export function Footer() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-12 border-b border-zinc-900">
           {/* Brand Col */}
-          <div className="md:col-span-5 flex flex-col gap-4">
-            <a
-              href="#"
-              onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-              className="text-xl font-extrabold tracking-wider text-white group flex items-center gap-0.5"
+          <div className="md:col-span-4 flex flex-col gap-4">
+            <Link
+              href="/"
+              onClick={handleScrollTop}
+              className="text-xl font-extrabold tracking-wider text-white group flex items-center gap-0.5 w-fit"
             >
-              <span>VISION<span className="text-blue-500">X</span></span>
+              <span>TECHIE<span className="text-blue-500"> GUYS</span></span>
               <span className="text-neutral-400 font-semibold text-xs tracking-widest ml-2 uppercase group-hover:text-neutral-300 transition-colors duration-200">Technologies</span>
-            </a>
+            </Link>
             <p className="text-sm text-neutral-400 max-w-sm leading-relaxed">
-              Premium websites and custom digital experiences engineered to make modern businesses stand out and grow online.
+              Premium websites, e-commerce platforms, custom web applications, and AI voice solutions engineered to make modern businesses stand out and grow online.
             </p>
           </div>
 
           {/* Navigation Links Col */}
-          <div className="md:col-span-3 flex flex-col gap-4">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-zinc-500">
-              Agency Navigation
-            </h4>
-            <nav className="flex flex-col gap-2.5">
+          <div className="md:col-span-2 flex flex-col gap-4">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-zinc-500">
+              Navigation
+            </h3>
+            <nav aria-label="Footer navigation" className="flex flex-col gap-2.5">
               {[
-                { name: 'Home', href: '#' },
-                { name: 'Services', href: '#services' },
-                { name: 'Featured Work', href: '#portfolio' },
-                { name: 'Our Process', href: '#process' },
-                { name: 'Contact Us', href: '#contact' },
+                { name: 'Home', href: '/' },
+                { name: 'All Services', href: '/services' },
+                { name: 'Featured Work', href: '/#portfolio' },
+                { name: 'Our Process', href: '/#process' },
+                { name: 'FAQ', href: '/#faq' },
+                { name: 'Contact Us', href: '/#contact' },
               ].map((link) => (
-                <a
+                <Link
                   key={link.name}
                   href={link.href}
-                  onClick={(e) => link.href === '#' ? handleScrollTop(e) : handleLinkClick(e, link.href)}
+                  onClick={(e) => {
+                    if (link.href === '/') handleScrollTop(e);
+                    else if (link.href.startsWith('/#')) handleHashLinkClick(e, link.href);
+                  }}
                   className="text-sm text-neutral-400 hover:text-white transition-colors duration-200"
                 >
                   {link.name}
-                </a>
+                </Link>
+              ))}
+            </nav>
+          </div>
+
+          {/* Core Services Col */}
+          <div className="md:col-span-3 flex flex-col gap-4">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-zinc-500">
+              Solutions
+            </h3>
+            <nav aria-label="Services navigation" className="flex flex-col gap-2.5">
+              {services.map((service) => (
+                <Link
+                  key={service.id}
+                  href={`/services/${service.id}`}
+                  className="text-sm text-neutral-400 hover:text-white transition-colors duration-200"
+                >
+                  {service.title}
+                </Link>
               ))}
             </nav>
           </div>
 
           {/* Contact Details Col */}
-          <div className="md:col-span-4 flex flex-col gap-4">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-zinc-500">
+          <div className="md:col-span-3 flex flex-col gap-4">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-zinc-500">
               Direct Contact
-            </h4>
+            </h3>
             <div className="flex flex-col gap-3">
               <a
                 href={getWhatsAppLink("lead")}
@@ -80,7 +117,7 @@ export function Footer() {
               >
                 <Image 
                   src="/whatsapp.png" 
-                  alt="WhatsApp" 
+                  alt="Chat with Techie Guys on WhatsApp" 
                   width={16} 
                   height={16}
                   className="w-4 h-4 object-contain" 
@@ -120,7 +157,7 @@ export function Footer() {
             &copy; 2026 {SITE_CONFIG.name}. All rights reserved.
           </span>
           <button
-            onClick={handleScrollTop}
+            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
             className="p-2.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-neutral-400 hover:text-white transition-all cursor-pointer flex items-center gap-1.5 text-xs font-semibold"
             aria-label="Scroll to top"
           >

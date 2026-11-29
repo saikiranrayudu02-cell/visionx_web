@@ -149,7 +149,7 @@ export function TransformationSlider({ sliderPositionRef }: TransformationSlider
           Before
         </span>
         <span className="text-[10px] sm:text-xs font-bold tracking-widest uppercase text-blue-400">
-          After — VisionX
+          After — Techie Guys
         </span>
       </div>
 
@@ -169,7 +169,7 @@ export function TransformationSlider({ sliderPositionRef }: TransformationSlider
           </div>
           <div className="flex-1 mx-3">
             <div className="bg-zinc-800 rounded-md px-3 py-1 text-[10px] text-zinc-500 font-mono text-center max-w-50 mx-auto">
-              visionx-preview
+              techieguys-preview
             </div>
           </div>
         </div>

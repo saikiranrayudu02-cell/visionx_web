@@ -221,7 +221,7 @@ export function generateWhatsAppMessage(answers: ExperienceAnswers, recommendati
   const projectLabel = recommendation.projectLabel;
   const featuresText = recommendation.recommendedFeatures.join('\n• ');
 
-  return `Hi VisionX Technologies 👋
+  return `Hi Techie Guys Technologies 👋
 
 I used the Build Your Digital Experience planner.
 
@@ -241,7 +241,7 @@ Current Status: ${statusLabel}
 Name: ${answers.contact.name}
 ${answers.contact.website ? `Current Website: ${answers.contact.website}` : ''}
 
-I'd like to discuss this project with VisionX.`;
+I'd like to discuss this project with Techie Guys.`;
 }
 
 // ─── Step Config ───
