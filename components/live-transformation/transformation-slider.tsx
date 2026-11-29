@@ -7,7 +7,6 @@ import { BeforeWebsite } from './before-website';
 import { AfterWebsite } from './after-website';
 
 interface TransformationSliderProps {
-  /** Ref that exposes current slider position (0–1) to parent / Three.js scene */
   sliderPositionRef: React.RefObject<number>;
 }
 
@@ -25,7 +24,6 @@ export function TransformationSlider({ sliderPositionRef }: TransformationSlider
 
   const isInView = useInView(containerRef, { once: true, margin: '-100px' });
 
-  // Detect prefers-reduced-motion
   useEffect(() => {
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
     setReducedMotion(mq.matches);
@@ -34,14 +32,13 @@ export function TransformationSlider({ sliderPositionRef }: TransformationSlider
     return () => mq.removeEventListener('change', handler);
   }, []);
 
-  // Update the shared ref whenever slider changes
   useEffect(() => {
     if (sliderPositionRef && 'current' in sliderPositionRef) {
       (sliderPositionRef as React.MutableRefObject<number>).current = sliderPercent / 100;
     }
   }, [sliderPercent, sliderPositionRef]);
 
-  // ─── First-load auto-demo: 50% → 35% → 65% → 50% ───
+  // First-load auto-demo
   useEffect(() => {
     if (!isInView || demoRan.current || hasInteracted.current || reducedMotion) return;
     demoRan.current = true;
@@ -65,7 +62,6 @@ export function TransformationSlider({ sliderPositionRef }: TransformationSlider
     return () => timeouts.forEach(clearTimeout);
   }, [isInView, reducedMotion]);
 
-  // ─── Pointer / Touch drag logic ───
   const updateSlider = useCallback((clientX: number) => {
     const container = containerRef.current;
     if (!container) return;
@@ -94,7 +90,6 @@ export function TransformationSlider({ sliderPositionRef }: TransformationSlider
     isDragging.current = false;
   }, []);
 
-  // Attach global listeners for move/end to allow dragging beyond the container
   useEffect(() => {
     const onMouseMove = (e: MouseEvent) => handleMove(e.clientX);
     const onTouchMove = (e: TouchEvent) => {
@@ -119,7 +114,7 @@ export function TransformationSlider({ sliderPositionRef }: TransformationSlider
     };
   }, [handleMove, handleEnd]);
 
-  // ─── Desktop parallax tilt ───
+  // Desktop subtle parallax
   const handleParallax = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
     if (typeof window === 'undefined' || window.innerWidth < 768) return;
     const el = containerRef.current;
@@ -144,32 +139,32 @@ export function TransformationSlider({ sliderPositionRef }: TransformationSlider
       className="relative w-full max-w-4xl mx-auto"
     >
       {/* Labels */}
-      <div className="flex justify-between items-center mb-4 px-1">
-        <span className="text-[10px] sm:text-xs font-bold tracking-widest uppercase text-neutral-500">
-          Before
+      <div className="flex justify-between items-center mb-4 px-2 text-xs font-mono">
+        <span className="px-3 py-1 rounded-full bg-[#111111] border border-[#242424] text-[#929292] uppercase">
+          Standard Website
         </span>
-        <span className="text-[10px] sm:text-xs font-bold tracking-widest uppercase text-blue-400">
-          After — Techie Guys
+        <span className="px-3 py-1 rounded-full bg-[#111111] border border-[#B6FF00]/40 text-[#B6FF00] font-bold uppercase shadow-[0_0_12px_rgba(182,255,0,0.15)]">
+          TechieGuys Bespoke
         </span>
       </div>
 
       {/* Browser Frame */}
       <div
-        className="rounded-2xl overflow-hidden border border-zinc-800 bg-zinc-950/50 shadow-2xl shadow-black/40"
+        className="rounded-3xl overflow-hidden border border-[#242424] bg-[#0a0a0a] shadow-2xl"
         style={{ transition: 'transform 0.15s ease-out' }}
         onMouseMove={!reducedMotion ? handleParallax : undefined}
         onMouseLeave={!reducedMotion ? resetParallax : undefined}
       >
         {/* Browser Header */}
-        <div className="flex items-center gap-2 px-4 py-2.5 bg-zinc-900/80 border-b border-zinc-800">
+        <div className="flex items-center gap-2 px-5 py-3 bg-[#111111] border-b border-[#242424]">
           <div className="flex gap-1.5">
-            <span className="w-2.5 h-2.5 rounded-full bg-red-500/70" />
-            <span className="w-2.5 h-2.5 rounded-full bg-yellow-500/70" />
-            <span className="w-2.5 h-2.5 rounded-full bg-green-500/70" />
+            <span className="w-2.5 h-2.5 rounded-full bg-[#353535]" />
+            <span className="w-2.5 h-2.5 rounded-full bg-[#353535]" />
+            <span className="w-2.5 h-2.5 rounded-full bg-[#353535]" />
           </div>
           <div className="flex-1 mx-3">
-            <div className="bg-zinc-800 rounded-md px-3 py-1 text-[10px] text-zinc-500 font-mono text-center max-w-50 mx-auto">
-              techieguys-preview
+            <div className="bg-[#161616] border border-[#242424] rounded-md px-3 py-1 text-[10px] text-[#929292] font-mono text-center max-w-[200px] mx-auto">
+              techieguys-engine.preview
             </div>
           </div>
         </div>
@@ -177,7 +172,7 @@ export function TransformationSlider({ sliderPositionRef }: TransformationSlider
         {/* Comparison Stage */}
         <div
           ref={containerRef}
-          className="relative w-full aspect-16/11 sm:aspect-16/10 cursor-grab select-none overflow-hidden"
+          className="relative w-full aspect-[16/11] sm:aspect-[16/10] cursor-grab select-none overflow-hidden"
           onMouseDown={(e) => handleStart(e.clientX)}
           onTouchStart={(e) => handleStart(e.touches[0].clientX)}
           role="slider"
@@ -199,12 +194,12 @@ export function TransformationSlider({ sliderPositionRef }: TransformationSlider
             }
           }}
         >
-          {/* BEFORE — full width underneath */}
+          {/* BEFORE — underneath */}
           <div className="absolute inset-0 z-10">
             <BeforeWebsite />
           </div>
 
-          {/* AFTER — clipped from the right by slider position */}
+          {/* AFTER — clipped */}
           <div
             className="absolute inset-0 z-20"
             style={{ clipPath: `inset(0 0 0 ${sliderPercent}%)` }}
@@ -212,7 +207,7 @@ export function TransformationSlider({ sliderPositionRef }: TransformationSlider
             <AfterWebsite />
           </div>
 
-          {/* Slider Handle */}
+          {/* Slider Handle in Electric Lime */}
           <div
             ref={sliderRef}
             className="absolute top-0 bottom-0 z-30 flex items-center justify-center"
@@ -222,23 +217,23 @@ export function TransformationSlider({ sliderPositionRef }: TransformationSlider
               transition: isDragging.current ? 'none' : 'left 0.4s cubic-bezier(0.16, 1, 0.3, 1)',
             }}
           >
-            {/* Vertical line */}
-            <div className="absolute inset-y-0 w-0.5 bg-white/80 shadow-[0_0_12px_rgba(59,130,246,0.5)]" />
+            {/* Vertical Lime line */}
+            <div className="absolute inset-y-0 w-0.5 bg-[#B6FF00] shadow-[0_0_12px_#B6FF00]" />
 
-            {/* Glow sweep */}
+            {/* Lime Glow sweep */}
             <div
               className="absolute inset-y-0 w-8 pointer-events-none slider-glow-sweep"
               style={{ transform: 'translateX(-50%)' }}
             />
 
             {/* Handle grip */}
-            <div className="relative z-10 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-zinc-900 border-2 border-white/80 shadow-[0_0_20px_rgba(59,130,246,0.4)] flex items-center justify-center cursor-grab">
-              <MoveHorizontal className="w-4 h-4 text-white/90" />
+            <div className="relative z-10 w-10 h-10 rounded-full bg-[#050505] border-2 border-[#B6FF00] shadow-[0_0_20px_rgba(182,255,0,0.4)] flex items-center justify-center cursor-grab">
+              <MoveHorizontal className="w-4 h-4 text-[#B6FF00]" />
             </div>
 
             {/* Arrow indicators */}
-            <div className="absolute -left-6 top-1/2 -translate-y-1/2 text-[10px] text-white/40 hidden sm:block">◀</div>
-            <div className="absolute -right-6 top-1/2 -translate-y-1/2 text-[10px] text-white/40 hidden sm:block">▶</div>
+            <div className="absolute -left-6 top-1/2 -translate-y-1/2 text-[10px] text-[#B6FF00]/60 hidden sm:block">◀</div>
+            <div className="absolute -right-6 top-1/2 -translate-y-1/2 text-[10px] text-[#B6FF00]/60 hidden sm:block">▶</div>
           </div>
         </div>
       </div>
@@ -249,10 +244,10 @@ export function TransformationSlider({ sliderPositionRef }: TransformationSlider
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0 }}
-          className="flex items-center justify-center gap-2 mt-5 text-xs text-neutral-500 slider-hint-pulse"
+          className="flex items-center justify-center gap-2 mt-5 text-xs text-[#929292] font-mono slider-hint-pulse"
         >
-          <MoveHorizontal className="w-4 h-4" />
-          <span className="tracking-wider uppercase font-medium">Drag to Transform</span>
+          <MoveHorizontal className="w-4 h-4 text-[#B6FF00]" />
+          <span className="tracking-widest uppercase">DRAG TO REVEAL TRANSFORMATION</span>
         </motion.div>
       )}
     </motion.div>

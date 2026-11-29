@@ -3,7 +3,8 @@
 import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Sparkles, Play, Pause, Volume2, VolumeX, ArrowRight, Bot, Clock, ShieldCheck, Zap } from 'lucide-react';
+import { Play, Pause, Volume2, VolumeX, ArrowUpRight, Bot, Clock, ShieldCheck, Zap } from 'lucide-react';
+import { Card } from '@/components/ui/card';
 
 const audioSources = {
   telugu: '/audio/techieguys-telugu-demo.mp3',
@@ -14,7 +15,7 @@ const audioSources = {
 const languages = [
   { id: 'telugu', label: 'Telugu' },
   { id: 'hindi', label: 'Hindi' },
-  { id: 'english', label: 'English' }
+  { id: 'english', label: 'English' },
 ] as const;
 
 export function VoiceDemo() {
@@ -22,21 +23,26 @@ export function VoiceDemo() {
   const [isPlaying, setIsPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
-  const [volume, setVolume] = useState(0.8);
+  const [volume, setVolume] = useState(0.85);
   const [isMuted, setIsMuted] = useState(false);
   const [loadError, setLoadError] = useState(false);
 
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
-  // Initialize and bind audio events
-  useEffect(() => {
-    // Reset state for new audio track
+  const handleSelectLanguage = (lang: 'telugu' | 'hindi' | 'english') => {
+    if (lang === selectedLang) return;
+    if (audioRef.current) {
+      audioRef.current.pause();
+    }
     setIsPlaying(false);
     setCurrentTime(2);
     setDuration(0);
     setLoadError(false);
+    setSelectedLang(lang);
+  };
 
-    // Stop any existing instance
+  // Initialize and bind audio events
+  useEffect(() => {
     if (audioRef.current) {
       audioRef.current.pause();
     }
@@ -71,7 +77,6 @@ export function VoiceDemo() {
     audio.addEventListener('ended', onEnded);
     audio.addEventListener('error', onError);
 
-    // Apply current volume
     audio.volume = isMuted ? 0 : volume;
     audio.load();
 
@@ -84,7 +89,7 @@ export function VoiceDemo() {
       audio.removeEventListener('ended', onEnded);
       audio.removeEventListener('error', onError);
     };
-  }, [selectedLang]);
+  }, [selectedLang, isMuted, volume]);
 
   // Handle volume/mute updates
   useEffect(() => {
@@ -93,7 +98,6 @@ export function VoiceDemo() {
     }
   }, [volume, isMuted]);
 
-  // Toggle play/pause
   const togglePlay = () => {
     if (loadError) return;
     if (audioRef.current) {
@@ -107,7 +111,6 @@ export function VoiceDemo() {
     }
   };
 
-  // Seek progress
   const handleProgressChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (audioRef.current && duration > 2) {
       const newTime = 2 + (parseFloat(e.target.value) / 100) * (duration - 2);
@@ -116,12 +119,6 @@ export function VoiceDemo() {
     }
   };
 
-  // Handle Language selection
-  const selectLanguage = (lang: 'telugu' | 'hindi' | 'english') => {
-    setSelectedLang(lang);
-  };
-
-  // Helper to format time MM:SS
   const formatTime = (time: number) => {
     if (isNaN(time) || !isFinite(time)) return '0:00';
     const minutes = Math.floor(time / 60);
@@ -129,247 +126,242 @@ export function VoiceDemo() {
     return `${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
   };
 
-  // Shift visual representation by 2 seconds
   const displayCurrentTime = Math.max(0, currentTime - 2);
   const displayDuration = Math.max(0, duration - 2);
   const currentPercent = displayDuration > 0 ? (displayCurrentTime / displayDuration) * 100 : 0;
 
   return (
-    <section id="voice-demo" className="w-full max-w-4xl mx-auto my-16 px-4 scroll-mt-20">
-      {/* Wave animation injected helper styles */}
+    <section id="ai-voice" className="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 sm:py-32 scroll-mt-20">
       <style>{`
         @keyframes bounce-wave {
           0%, 100% { transform: scaleY(0.25); }
           50% { transform: scaleY(1); }
         }
         .animate-wave-bar {
-          animation: bounce-wave 1.2s ease-in-out infinite;
+          animation: bounce-wave 1.1s ease-in-out infinite;
           transform-origin: bottom;
         }
       `}</style>
 
-      <div className="text-center mb-10">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-950/30 border border-blue-500/20 text-[10px] font-bold text-blue-400 tracking-wider uppercase mb-3">
-          <Sparkles className="w-3.5 h-3.5" />
-          AI AUDIO PREVIEW
+      {/* Subtle Ambient Background Light */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[350px] bg-[#172600]/30 rounded-full blur-[200px] pointer-events-none" />
+
+      {/* Header */}
+      <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 sm:mb-20 relative z-10 border-b border-[#242424] pb-8">
+        <div>
+          <div className="inline-flex items-center gap-2 text-xs font-mono tracking-widest text-[#B6FF00] uppercase mb-4">
+            <span>03 / ARTIFICIAL INTELLIGENCE</span>
+          </div>
+          <h2 className="text-3xl sm:text-5xl font-black tracking-tight text-[#F5F5F5] leading-tight">
+            Meet your{' '}
+            <span className="text-[#B6FF00]">AI workforce.</span>
+          </h2>
         </div>
-        <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-          Experience Techie Guys AI Voice
-        </h2>
-        <p className="text-sm text-neutral-400 mt-2 max-w-lg mx-auto">
-          Listen to how our AI Voice Agent naturally communicates with customers.
+        <p className="mt-4 md:mt-0 text-sm sm:text-base text-[#929292] max-w-md leading-relaxed">
+          Natural voices. Real conversations. Intelligent automation. Listen to live voice simulations in Telugu, Hindi, and English.
         </p>
       </div>
 
-      <div className="relative group/voice">
-        {/* Neon Glow Container */}
-        <div className="absolute -inset-1.5 bg-linear-to-r from-blue-500/15 via-purple-500/10 to-blue-500/15 rounded-3xl blur-2xl opacity-75 group-hover/voice:opacity-100 transition duration-1000" />
-
-        <div className="relative glass-panel border border-zinc-800/80 bg-black/40 backdrop-blur-3xl rounded-3xl p-6 sm:p-10 shadow-2xl">
-          
-          {/* Language Selector Pill Bar */}
-          <div className="flex justify-center mb-8">
-            <div className="inline-flex p-1 bg-zinc-900/80 border border-zinc-850 rounded-xl">
-              {languages.map((lang) => (
+      {/* Console Card */}
+      <Card className="max-w-4xl mx-auto p-6 sm:p-12 rounded-3xl bg-[#111111] border border-[#242424] shadow-2xl relative z-10 overflow-hidden">
+        {/* Language Selection Pills */}
+        <div className="flex justify-center mb-10">
+          <div className="inline-flex p-1.5 bg-[#0a0a0a] border border-[#242424] rounded-2xl">
+            {languages.map((lang) => {
+              const active = selectedLang === lang.id;
+              return (
                 <button
                   key={lang.id}
-                  onClick={() => selectLanguage(lang.id)}
+                  onClick={() => handleSelectLanguage(lang.id)}
                   type="button"
                   aria-label={`Select ${lang.label} Voice Demo`}
-                  className={`px-6 py-2 rounded-lg text-xs font-bold transition-all duration-350 cursor-pointer ${
-                    selectedLang === lang.id
-                      ? 'bg-blue-600 text-white shadow-md'
-                      : 'text-neutral-400 hover:text-neutral-200'
+                  className={`px-6 py-2.5 rounded-xl text-xs font-mono font-bold tracking-wider uppercase transition-all duration-300 cursor-pointer ${
+                    active
+                      ? 'bg-[#B6FF00] text-[#050505] shadow-[0_0_15px_rgba(182,255,0,0.3)]'
+                      : 'text-[#929292] hover:text-[#F5F5F5]'
                   }`}
                 >
                   {lang.label}
                 </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Console Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+          {/* Visual Waveform & Agent Display */}
+          <div className="md:col-span-5 p-6 rounded-2xl bg-[#0a0a0a] border border-[#242424] flex flex-col items-center justify-center relative overflow-hidden">
+            <div className={`w-16 h-16 rounded-2xl bg-[#161616] border border-[#242424] flex items-center justify-center mb-4 transition-all duration-500 ${
+              isPlaying ? 'border-[#B6FF00]/50 shadow-[0_0_20px_rgba(182,255,0,0.2)]' : ''
+            }`}>
+              <Bot className={`w-8 h-8 ${isPlaying ? 'text-[#B6FF00]' : 'text-[#929292]'}`} />
+            </div>
+
+            <div className="text-center mb-5">
+              <span className="text-xs font-mono font-bold tracking-wider text-[#F5F5F5] uppercase">
+                TG TELEPHONY AGENT
+              </span>
+              <p className="text-[11px] font-mono text-[#B6FF00] mt-0.5 capitalize">
+                {selectedLang} Live Simulation
+              </p>
+            </div>
+
+            {/* Audio Waveform Bars */}
+            <div className="h-10 flex items-end gap-1.5 w-full justify-center px-4">
+              {[0.15, 0.45, 0.2, 0.65, 0.3, 0.55, 0.25, 0.5, 0.1, 0.6, 0.35, 0.7].map((delay, i) => (
+                <div
+                  key={i}
+                  style={{
+                    animationPlayState: isPlaying ? 'running' : 'paused',
+                    animationDelay: `${delay}s`,
+                    height: '32px',
+                  }}
+                  className={`w-1.5 rounded-full bg-[#B6FF00] origin-bottom transition-transform ${
+                    isPlaying ? 'animate-wave-bar' : 'scale-y-[0.25]'
+                  }`}
+                />
               ))}
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
-            
-            {/* Left Column: Visual Equalizer and Icon */}
-            <div className="md:col-span-5 flex flex-col items-center justify-center p-6 bg-zinc-950/30 border border-zinc-900 rounded-2xl relative overflow-hidden">
-              {/* Outer pulsing glow */}
-              <div className={`absolute w-36 h-36 rounded-full bg-blue-500/5 blur-xl transition-all duration-1000 ${
-                isPlaying ? 'scale-150 opacity-100' : 'scale-100 opacity-50'
-              }`} />
-
-              <div className={`w-20 h-20 rounded-full bg-linear-to-tr from-blue-600/20 to-purple-600/20 border border-blue-500/30 flex items-center justify-center mb-6 relative z-10 ${
-                isPlaying ? 'animate-pulse' : ''
-              }`}>
-                <Bot className="w-10 h-10 text-blue-400" />
+          {/* Controls & Scrubber */}
+          <div className="md:col-span-7 flex flex-col justify-center space-y-6">
+            {/* Scrubber */}
+            <div className="space-y-2">
+              <div className="flex items-center justify-between text-xs font-mono text-[#929292]">
+                <span>{formatTime(displayCurrentTime)}</span>
+                <span className="text-[#B6FF00]">
+                  {isPlaying ? 'STREAMING ACTIVE' : 'STANDBY'}
+                </span>
+                <span>{formatTime(displayDuration)}</span>
               </div>
-
-              <div className="text-center z-10 mb-6">
-                <h3 className="text-base font-bold text-white tracking-wide">Techie Guys AI Agent</h3>
-                <p className="text-xs text-blue-400 font-semibold capitalize mt-0.5">{selectedLang} Voice Demo</p>
-              </div>
-
-              {/* Dynamic Sound Equalizer Wave */}
-              <div className="h-10 flex items-end gap-1.5 z-10 w-full justify-center px-4">
-                {[0.1, 0.4, 0.2, 0.6, 0.3, 0.5, 0.2, 0.4].map((delay, i) => (
-                  <div
-                    key={i}
-                    style={{
-                      animationPlayState: isPlaying ? 'running' : 'paused',
-                      animationDelay: `${delay}s`,
-                      height: '32px'
-                    }}
-                    className={`w-1.5 rounded-full bg-linear-to-t from-blue-500 to-purple-500 origin-bottom ${
-                      isPlaying ? 'animate-wave-bar' : 'scale-y-[0.25]'
-                    }`}
-                  />
-                ))}
+              <div className="relative">
+                <input
+                  type="range"
+                  min="0"
+                  max="100"
+                  value={currentPercent}
+                  onChange={handleProgressChange}
+                  aria-label="Audio scrubber"
+                  className="w-full h-2 rounded-lg bg-[#242424] appearance-none cursor-pointer accent-[#B6FF00] focus:outline-none"
+                  style={{
+                    background: `linear-gradient(to right, #B6FF00 0%, #B6FF00 ${currentPercent}%, #242424 ${currentPercent}%, #242424 100%)`,
+                  }}
+                />
               </div>
             </div>
 
-            {/* Right Column: Audio Scrubber & Controls */}
-            <div className="md:col-span-7 flex flex-col justify-center space-y-6">
-              
-              {/* Playback Progress Scrubber */}
-              <div className="space-y-2">
-                <div className="flex items-center justify-between text-xs text-neutral-500 font-mono">
-                  <span>{formatTime(displayCurrentTime)}</span>
-                  <span>{formatTime(displayDuration)}</span>
-                </div>
-                <div className="relative group/slider">
-                  <input
-                    type="range"
-                    min="0"
-                    max="100"
-                    value={currentPercent}
-                    onChange={handleProgressChange}
-                    aria-label="Audio scrubber"
-                    className="w-full h-1.5 rounded-lg bg-zinc-800 appearance-none cursor-pointer accent-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
-                    style={{
-                      background: `linear-gradient(to right, #2563eb 0%, #2563eb ${currentPercent}%, #27272a ${currentPercent}%, #27272a 100%)`
-                    }}
-                  />
-                </div>
-              </div>
+            {/* Play Button & Volume Controls */}
+            <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
+              <button
+                onClick={togglePlay}
+                type="button"
+                disabled={loadError}
+                aria-label={isPlaying ? 'Pause Demo' : 'Play Demo'}
+                className={`w-14 h-14 rounded-2xl flex items-center justify-center cursor-pointer transition-all duration-200 active:scale-95 shadow-lg ${
+                  loadError
+                    ? 'bg-[#161616] border border-[#242424] text-[#737373] cursor-not-allowed'
+                    : isPlaying
+                      ? 'bg-[#B6FF00] text-[#050505] shadow-[0_0_20px_rgba(182,255,0,0.35)] hover:bg-[#CCFF40]'
+                      : 'bg-[#B6FF00] text-[#050505] shadow-[0_0_20px_rgba(182,255,0,0.25)] hover:bg-[#CCFF40]'
+                }`}
+              >
+                {isPlaying ? (
+                  <Pause className="w-6 h-6 fill-[#050505]" />
+                ) : (
+                  <Play className="w-6 h-6 fill-[#050505] translate-x-0.5" />
+                )}
+              </button>
 
-              {/* Action Control Panel */}
-              <div className="flex flex-col sm:flex-row items-center justify-between gap-5 pt-2">
-                
-                {/* Play Button */}
+              <div className="flex items-center gap-3 bg-[#0a0a0a] border border-[#242424] rounded-xl px-4 py-3">
                 <button
-                  onClick={togglePlay}
+                  onClick={() => setIsMuted(!isMuted)}
                   type="button"
-                  disabled={loadError}
-                  aria-label={isPlaying ? "Pause Demo" : "Play Demo"}
-                  className={`w-14 h-14 rounded-full flex items-center justify-center cursor-pointer transition-all duration-300 border shadow-lg ${
-                    loadError 
-                      ? 'bg-zinc-900 border-zinc-850 text-neutral-600 cursor-not-allowed'
-                      : isPlaying 
-                        ? 'bg-purple-600 border-purple-500 text-white hover:bg-purple-500 hover:shadow-purple-600/20 hover:-translate-y-0.5'
-                        : 'bg-blue-600 border-blue-500 text-white hover:bg-blue-500 hover:shadow-blue-600/20 hover:-translate-y-0.5'
-                  }`}
+                  aria-label={isMuted ? 'Unmute Volume' : 'Mute Volume'}
+                  className="text-[#929292] hover:text-[#F5F5F5] transition-colors cursor-pointer"
                 >
-                  {isPlaying ? (
-                    <Pause className="w-6 h-6 fill-white" />
+                  {isMuted || volume === 0 ? (
+                    <VolumeX className="w-4 h-4 text-red-400" />
                   ) : (
-                    <Play className="w-6 h-6 fill-white translate-x-0.5" />
+                    <Volume2 className="w-4 h-4 text-[#B6FF00]" />
                   )}
                 </button>
-
-                {/* Volume slider & mute control */}
-                <div className="flex items-center gap-3 w-full sm:w-auto bg-zinc-950/20 border border-zinc-900/60 rounded-xl px-4 py-2.5">
-                  <button
-                    onClick={() => setIsMuted(!isMuted)}
-                    type="button"
-                    aria-label={isMuted ? "Unmute Volume" : "Mute Volume"}
-                    className="text-neutral-400 hover:text-neutral-200 transition-colors cursor-pointer"
-                  >
-                    {isMuted || volume === 0 ? (
-                      <VolumeX className="w-4 h-4 text-red-400" />
-                    ) : (
-                      <Volume2 className="w-4 h-4 text-blue-400" />
-                    )}
-                  </button>
-                  <input
-                    type="range"
-                    min="0"
-                    max="1"
-                    step="0.01"
-                    value={volume}
-                    onChange={(e) => {
-                      setVolume(parseFloat(e.target.value));
-                      setIsMuted(false);
-                    }}
-                    aria-label="Volume slider"
-                    className="w-24 h-1 rounded-lg bg-zinc-800 appearance-none cursor-pointer accent-blue-500 focus:outline-none"
-                    style={{
-                      background: `linear-gradient(to right, #3b82f6 0%, #3b82f6 ${isMuted ? 0 : volume * 100}%, #27272a ${isMuted ? 0 : volume * 100}%, #27272a 100%)`
-                    }}
-                  />
-                </div>
-
+                <input
+                  type="range"
+                  min="0"
+                  max="1"
+                  step="0.01"
+                  value={volume}
+                  onChange={(e) => {
+                    setVolume(parseFloat(e.target.value));
+                    setIsMuted(false);
+                  }}
+                  aria-label="Volume slider"
+                  className="w-24 h-1.5 rounded-lg bg-[#242424] appearance-none cursor-pointer accent-[#B6FF00] focus:outline-none"
+                  style={{
+                    background: `linear-gradient(to right, #B6FF00 0%, #B6FF00 ${isMuted ? 0 : volume * 100}%, #242424 ${isMuted ? 0 : volume * 100}%, #242424 100%)`,
+                  }}
+                />
               </div>
-
-              {/* Missing Audio File Fallback Notice */}
-              <AnimatePresence>
-                {loadError && (
-                  <motion.div
-                    initial={{ opacity: 0, height: 0 }}
-                    animate={{ opacity: 1, height: 'auto' }}
-                    exit={{ opacity: 0, height: 0 }}
-                    className="flex items-center gap-2 p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-400 text-xs font-medium"
-                  >
-                    <span>Voice demo is currently unavailable. The audio file is loading or could not be found.</span>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-
             </div>
+
+            <AnimatePresence>
+              {loadError && (
+                <motion.div
+                  initial={{ opacity: 0, height: 0 }}
+                  animate={{ opacity: 1, height: 'auto' }}
+                  exit={{ opacity: 0, height: 0 }}
+                  className="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-400 text-xs font-mono"
+                >
+                  Voice demonstration audio is currently buffering or unavailable.
+                </motion.div>
+              )}
+            </AnimatePresence>
           </div>
-
-          {/* Trust/Value bullet grid */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 border-t border-zinc-900 pt-8 mt-8 text-center sm:text-left">
-            <div className="flex flex-col items-center sm:items-start gap-1">
-              <span className="p-1 rounded-lg bg-zinc-950 text-blue-500 border border-zinc-850 shrink-0">
-                <Bot className="w-3.5 h-3.5" />
-              </span>
-              <span className="text-xs font-bold text-white mt-1">Natural Conversations</span>
-            </div>
-            
-            <div className="flex flex-col items-center sm:items-start gap-1">
-              <span className="p-1 rounded-lg bg-zinc-950 text-purple-500 border border-zinc-850 shrink-0">
-                <Clock className="w-3.5 h-3.5" />
-              </span>
-              <span className="text-xs font-bold text-white mt-1">24/7 Availability</span>
-            </div>
-
-            <div className="flex flex-col items-center sm:items-start gap-1">
-              <span className="p-1 rounded-lg bg-zinc-950 text-emerald-500 border border-zinc-850 shrink-0">
-                <ShieldCheck className="w-3.5 h-3.5" />
-              </span>
-              <span className="text-xs font-bold text-white mt-1">Telugu • Hindi • English</span>
-            </div>
-
-            <div className="flex flex-col items-center sm:items-start gap-1">
-              <span className="p-1 rounded-lg bg-zinc-950 text-amber-500 border border-zinc-850 shrink-0">
-                <Zap className="w-3.5 h-3.5" />
-              </span>
-              <span className="text-xs font-bold text-white mt-1">AI Lead Qualification</span>
-            </div>
-          </div>
-
-          {/* CTA Button Block */}
-          <div className="flex justify-center mt-10">
-            <Link
-              href="/#contact"
-              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl bg-linear-to-r from-blue-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 text-white font-bold text-sm tracking-wide transition-all duration-200 shadow-lg shadow-blue-600/10 hover:shadow-blue-500/20 hover:-translate-y-0.5 cursor-pointer"
-            >
-              <span>Talk to Techie Guys</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
-
         </div>
-      </div>
+
+        {/* Feature Badges */}
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 border-t border-[#1e1e1e] pt-8 mt-10">
+          <div className="flex items-center gap-2.5">
+            <span className="w-7 h-7 rounded-lg bg-[#161616] border border-[#242424] flex items-center justify-center text-[#B6FF00] shrink-0">
+              <Bot className="w-3.5 h-3.5" />
+            </span>
+            <span className="text-xs font-mono text-[#F5F5F5]">Natural Inflection</span>
+          </div>
+          <div className="flex items-center gap-2.5">
+            <span className="w-7 h-7 rounded-lg bg-[#161616] border border-[#242424] flex items-center justify-center text-[#B6FF00] shrink-0">
+              <Clock className="w-3.5 h-3.5" />
+            </span>
+            <span className="text-xs font-mono text-[#F5F5F5]">24/7 Availability</span>
+          </div>
+          <div className="flex items-center gap-2.5">
+            <span className="w-7 h-7 rounded-lg bg-[#161616] border border-[#242424] flex items-center justify-center text-[#B6FF00] shrink-0">
+              <ShieldCheck className="w-3.5 h-3.5" />
+            </span>
+            <span className="text-xs font-mono text-[#F5F5F5]">Telugu • Hindi • English</span>
+          </div>
+          <div className="flex items-center gap-2.5">
+            <span className="w-7 h-7 rounded-lg bg-[#161616] border border-[#242424] flex items-center justify-center text-[#B6FF00] shrink-0">
+              <Zap className="w-3.5 h-3.5" />
+            </span>
+            <span className="text-xs font-mono text-[#F5F5F5]">Live Lead Qualify</span>
+          </div>
+        </div>
+
+        {/* CTA */}
+        <div className="flex justify-center mt-10">
+          <Link
+            href="/#contact"
+            className="inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-[#B6FF00] hover:bg-[#CCFF40] text-[#050505] font-extrabold text-xs font-mono tracking-wider uppercase transition-all duration-200 shadow-lg shadow-[#B6FF00]/15 hover:scale-[1.02] cursor-pointer"
+          >
+            <span>Integrate Voice AI for Your Business</span>
+            <ArrowUpRight className="w-4 h-4" />
+          </Link>
+        </div>
+      </Card>
     </section>
   );
 }
+
+export default VoiceDemo;

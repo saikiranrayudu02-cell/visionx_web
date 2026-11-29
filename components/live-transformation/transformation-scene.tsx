@@ -67,9 +67,9 @@ function Particles({ sliderPosition, reducedMotion }: { sliderPosition: React.Re
       </bufferGeometry>
       <pointsMaterial
         size={0.03}
-        color="#3b82f6"
+        color="#B6FF00"
         transparent
-        opacity={0.4}
+        opacity={0.35}
         sizeAttenuation
         blending={AdditiveBlending}
         depthWrite={false}
@@ -111,7 +111,7 @@ function FloatingShapes({ reducedMotion }: { reducedMotion: boolean }) {
           {shape.geometry === 'tetrahedron' && <tetrahedronGeometry args={[1, 0]} />}
           {shape.geometry === 'dodecahedron' && <dodecahedronGeometry args={[1, 0]} />}
           <meshBasicMaterial
-            color="#8b5cf6"
+            color="#00DC82"
             wireframe
             transparent
             opacity={0.08}

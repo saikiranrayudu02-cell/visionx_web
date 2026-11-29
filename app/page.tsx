@@ -12,6 +12,7 @@ import { Technology } from "@/components/technology/technology";
 import { FAQ } from "@/components/faq/faq";
 import { VoiceDemo } from "@/components/contact/voice-demo";
 import { FinalCTA } from "@/components/final-cta/final-cta";
+import { BrandReveal } from "@/components/ui/brand-reveal";
 import { JsonLd } from "@/components/seo/json-ld";
 import {
   getFAQSchema,
@@ -26,7 +27,7 @@ import { SITE_CONFIG, SITE_URL } from "@/lib/constants";
 
 const HOME_TITLE = `${SITE_CONFIG.name} | Premium Websites, Web Apps & AI Voice Agents`;
 const HOME_DESCRIPTION =
-  "Custom business websites, high-converting e-commerce stores, full-stack Next.js web applications, online booking systems, and multilingual AI voice solutions built for modern businesses.";
+  "Exceptional websites. Intelligent applications. AI-powered experiences. Built for ambitious businesses.";
 
 export const metadata: Metadata = {
   title: {
@@ -46,7 +47,10 @@ export const metadata: Metadata = {
 
 export default function Home() {
   return (
-    <div className="w-full flex flex-col items-center">
+    <div className="w-full flex flex-col items-center bg-[#050505] text-[#F5F5F5] min-h-screen">
+      {/* 0. Cinematic Opening Brand Reveal (Short & Non-blocking) */}
+      <BrandReveal />
+
       <JsonLd
         data={[
           getWebPageSchema({
@@ -60,43 +64,43 @@ export default function Home() {
         ]}
       />
 
-      {/* 1. Interactive 3D Hero */}
+      {/* 1. Cinematic Hero with Sculptural TG Monogram */}
       <Hero />
 
-      {/* 2. Value Proposition Trust Grid */}
+      {/* 2. Editorial Brand Manifesto */}
       <Trust />
 
-      {/* 3. Core B2B Services */}
-      <Services />
-
-      {/* 4. Differentiators Bento */}
-      <WhyTechieGuys />
-
-      {/* 5. Featured Work Portfolio */}
+      {/* 3. Section 01 / Selected Work */}
       <Portfolio />
 
-      {/* 5.5. Live Website Transformation — Before/After */}
-      <LiveTransformation />
+      {/* 4. Section 02 / Interactive Bento Grid */}
+      <Services />
 
-      {/* 5.6. Build Your Digital Experience — Project Planner */}
-      <BuildDigitalExperience />
-
-      {/* 6. Interactive Industry Preview */}
-      <Industries />
-
-      {/* 7. Sequential Process Steps */}
-      <Process />
-
-      {/* 8. Tech Stack Dashboard */}
-      <Technology />
-
-      {/* 9. Accessible FAQs */}
-      <FAQ />
-
-      {/* 9.5. Live Voice AI Conversation Demo */}
+      {/* 5. Section 03 / AI Voice Workforce & Multilingual Telephony */}
       <VoiceDemo />
 
-      {/* 10. Funnel Ending Call-To-Action */}
+      {/* 6. Live Website Transformation — Before/After */}
+      <LiveTransformation />
+
+      {/* 7. Build Your Digital Experience — Project Planner */}
+      <BuildDigitalExperience />
+
+      {/* 8. Section 04 / Industries Showcase */}
+      <Industries />
+
+      {/* 9. Section 05 / 5-Phase Development Process */}
+      <Process />
+
+      {/* 10. Section 06 / The TechieGuys Standard (Differentiators) */}
+      <WhyTechieGuys />
+
+      {/* 11. Section 07 / Technology Architecture */}
+      <Technology />
+
+      {/* 12. Section 08 / Accessible FAQs */}
+      <FAQ />
+
+      {/* 13. Cinematic Final Call-To-Action */}
       <FinalCTA />
     </div>
   );

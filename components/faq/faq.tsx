@@ -10,104 +10,82 @@ export function FAQ() {
   const [openIdx, setOpenIdx] = useState<number | null>(0);
 
   const toggleAccordion = (idx: number) => {
-    if (openIdx === idx) {
-      setOpenIdx(null);
-    } else {
-      setOpenIdx(idx);
-    }
+    setOpenIdx(openIdx === idx ? null : idx);
   };
 
   return (
-    <section id="faq" aria-labelledby="faq-heading" className="relative w-full max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-24 scroll-mt-20">
-      {/* Background ambient light */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 bg-blue-500/5 rounded-full blur-[100px] pointer-events-none" />
+    <section id="faq" aria-labelledby="faq-heading" className="relative w-full max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-24 sm:py-32 scroll-mt-20 border-t border-[#161616]">
+      {/* Background Subtle Glow */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[300px] bg-[#172600]/20 rounded-full blur-[160px] pointer-events-none" />
 
       {/* Header */}
-      <div className="text-center max-w-3xl mx-auto mb-16 relative z-10">
-        <motion.div
-          initial={{ opacity: 0, y: 15 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.5 }}
-          className="text-xs font-semibold tracking-wider text-blue-500 uppercase mb-3"
-        >
-          COMMON INQUIRIES
-        </motion.div>
-        <motion.h2
+      <div className="text-center max-w-2xl mx-auto mb-16 relative z-10">
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#111111] border border-[#242424] text-[11px] font-mono tracking-widest text-[#B6FF00] uppercase mb-4">
+          <span>08 / CLARITY</span>
+        </div>
+        <h2
           id="faq-heading"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.6 }}
-          className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white"
+          className="text-3xl sm:text-5xl font-black tracking-tight text-[#F5F5F5] leading-tight"
         >
-          Frequently Asked Questions
-        </motion.h2>
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.6, delay: 0.15 }}
-          className="mt-4 text-sm sm:text-base text-neutral-400 max-w-2xl mx-auto leading-relaxed"
-        >
-          Get quick answers regarding timelines, platform compatibility, custom features, and our collaborative design approach.
-        </motion.p>
+          Frequently Asked{' '}
+          <span className="text-[#B6FF00]">Questions.</span>
+        </h2>
+        <p className="mt-4 text-sm sm:text-base text-[#929292] leading-relaxed">
+          Clear answers regarding project timelines, technology stacks, custom features, and our engineering collaboration model.
+        </p>
       </div>
 
-      {/* Accordion container */}
+      {/* Accordion List */}
       <div className="flex flex-col gap-4 relative z-10">
         {faqs.map((faq: FAQItem, idx: number) => {
           const isOpen = openIdx === idx;
+
           return (
             <Card
               key={idx}
-              className={`glass-panel border rounded-xl overflow-hidden transition-all duration-300 ${
+              className={`rounded-2xl overflow-hidden transition-all duration-300 ${
                 isOpen
-                  ? 'border-blue-500/50 bg-zinc-950/40 shadow-[0_0_20px_rgba(59,130,246,0.06)]'
-                  : 'border-zinc-800/60 bg-zinc-950/20 hover:border-zinc-700'
+                  ? 'border-[#353535] bg-[#161616] shadow-[0_0_25px_rgba(182,255,0,0.05)]'
+                  : 'border-[#242424] bg-[#111111] hover:border-[#353535]'
               }`}
             >
-              {/* WAI-ARIA Accordion Heading + Trigger */}
               <h3>
                 <button
                   onClick={() => toggleAccordion(idx)}
-                  className="w-full flex items-center justify-between p-6 text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:ring-offset-black transition-colors duration-200 group"
+                  className="w-full flex items-center justify-between p-6 sm:p-7 text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B6FF00] transition-colors group"
                   aria-expanded={isOpen}
                   aria-controls={`faq-content-${idx}`}
                   id={`faq-trigger-${idx}`}
                 >
                   <span className={`text-base sm:text-lg font-bold tracking-wide pr-6 transition-colors duration-200 ${
-                    isOpen ? 'text-blue-400' : 'text-white group-hover:text-blue-400'
+                    isOpen ? 'text-[#B6FF00]' : 'text-[#F5F5F5] group-hover:text-white'
                   }`}>
                     {faq.question}
                   </span>
-                  <motion.span
-                    animate={{ rotate: isOpen ? 180 : 0 }}
-                    transition={{ duration: 0.3 }}
-                    className={`p-1.5 rounded-lg border shrink-0 transition-colors duration-300 ${
-                      isOpen ? 'bg-blue-600/10 border-blue-500/30 text-blue-500' : 'bg-zinc-900 border-zinc-800 text-neutral-400'
-                    }`}
-                  >
-                    {isOpen ? <Minus className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
-                  </motion.span>
+                  <span className={`p-2 rounded-xl border shrink-0 transition-colors duration-300 ${
+                    isOpen
+                      ? 'bg-[#B6FF00] border-[#B6FF00] text-[#050505]'
+                      : 'bg-[#161616] border-[#242424] text-[#929292] group-hover:text-[#F5F5F5]'
+                  }`}>
+                    {isOpen ? <Minus className="w-4 h-4 stroke-[2.5]" /> : <Plus className="w-4 h-4 stroke-[2.5]" />}
+                  </span>
                 </button>
               </h3>
 
-              {/* Accordion content — kept in SSR DOM for crawlability & AEO/GEO */}
+              {/* Keep in SSR DOM for search engine indexing & AEO */}
               <motion.div
                 id={`faq-content-${idx}`}
                 role="region"
                 aria-labelledby={`faq-trigger-${idx}`}
-                aria-hidden={!isOpen}
                 initial={false}
                 animate={{
                   height: isOpen ? 'auto' : 0,
                   opacity: isOpen ? 1 : 0,
                 }}
-                transition={{ duration: 0.3, ease: 'easeInOut' }}
+                transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
                 className="overflow-hidden"
               >
-                <div className="px-6 pb-6 pt-0 border-t border-zinc-900/60 text-sm text-neutral-400 leading-relaxed">
+                <div className="px-6 pb-6 sm:px-7 sm:pb-7 text-xs sm:text-sm text-[#929292] leading-relaxed border-t border-[#242424] pt-4">
                   {faq.answer}
                 </div>
               </motion.div>
@@ -118,4 +96,5 @@ export function FAQ() {
     </section>
   );
 }
+
 export default FAQ;

@@ -1,144 +1,157 @@
 'use client';
 
-import React from 'react';
-import { motion } from 'framer-motion';
-import { SplineScene } from "@/components/ui/splite";
-import { Spotlight } from "@/components/ui/spotlight";
-import { getWhatsAppLink } from '@/lib/constants';
-import { Check } from 'lucide-react';
+import React, { useRef } from 'react';
+import Link from 'next/link';
+import { motion, useScroll, useTransform } from 'framer-motion';
+import { ArrowUpRight, ArrowRight } from 'lucide-react';
+import { TgMonogram } from './tg-monogram';
 
 export function Hero() {
-  const handleQuoteClick = (e: React.MouseEvent) => {
-    e.preventDefault();
-    const contactSection = document.getElementById('contact');
-    if (contactSection) {
-      contactSection.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
+  const containerRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ['start start', 'end start'],
+  });
 
-  const handleExploreClick = (e: React.MouseEvent) => {
-    e.preventDefault();
-    const portfolioSection = document.getElementById('portfolio');
-    if (portfolioSection) {
-      portfolioSection.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
+  // Scroll parallax transformations
+  const yHeadline1 = useTransform(scrollYProgress, [0, 1], [0, -35]);
+  const yHeadline2 = useTransform(scrollYProgress, [0, 1], [0, -20]);
+  const yHeadline3 = useTransform(scrollYProgress, [0, 1], [0, -5]);
+  const opacityHero = useTransform(scrollYProgress, [0, 0.8], [1, 0.15]);
 
-  const floatingTransition = {
-    duration: 6,
-    ease: "easeInOut" as const,
-    repeat: Infinity,
-    repeatType: "reverse" as const
+  const handleSmoothScroll = (e: React.MouseEvent<HTMLAnchorElement>, targetId: string) => {
+    e.preventDefault();
+    const el = document.getElementById(targetId);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth' });
+    }
   };
 
   return (
-    <section className="relative w-full h-auto min-h-screen md:h-dvh md:min-h-162.5 bg-background flex items-center overflow-hidden">
-      {/* Visual background ambient glows */}
-      <div className="absolute top-1/4 left-1/4 w-125 h-125 bg-blue-500/10 rounded-full blur-[150px] pointer-events-none animate-ambient" />
-      <div className="absolute bottom-1/4 right-1/4 w-125 h-125 bg-purple-500/10 rounded-full blur-[150px] pointer-events-none animate-ambient" style={{ animationDelay: '-3s' }} />
-
-      {/* Cursor tracking Spotlight from hero template across the entire section */}
-      <Spotlight
-        className="-top-40 left-0 md:left-60 md:-top-20"
-        size={500}
+    <section
+      ref={containerRef}
+      className="relative w-full min-h-[92vh] lg:min-h-screen bg-[#050505] flex items-center overflow-hidden pt-24 pb-16 lg:py-0 bg-grid-pattern"
+    >
+      {/* Background Controlled Green & Deep Green Ambient Lighting */}
+      <div className="absolute top-1/4 right-1/4 w-[450px] h-[450px] bg-[#172600]/30 rounded-full blur-[160px] pointer-events-none animate-ambient" />
+      <div
+        className="absolute bottom-1/4 left-1/5 w-[380px] h-[380px] bg-[#B6FF00]/5 rounded-full blur-[140px] pointer-events-none animate-ambient"
+        style={{ animationDelay: '-5s' }}
       />
 
-      <div className="w-full h-auto md:h-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center relative z-10 pb-12 md:pb-0">
-        {/* Left Content Column */}
-        <motion.div
-          animate={{ y: [0, -8, 0] }}
-          transition={floatingTransition}
-          className="w-full md:flex-1 pt-6 pb-8 md:py-0 relative z-10 flex flex-col justify-center text-left md:max-w-lg lg:max-w-xl md:mr-auto order-2 md:order-1"
-        >
+      <motion.div
+        style={{ opacity: opacityHero }}
+        className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 flex flex-col lg:flex-row items-center justify-between gap-12 lg:gap-8"
+      >
+        {/* Left Column: Headline & Action Engine */}
+        <div className="w-full lg:max-w-2xl flex flex-col justify-center text-left order-2 lg:order-1">
+          {/* Introductory Studio Badge */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
+            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+            className="mb-6 sm:mb-8"
           >
-            {/* Small Premium Badge */}
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-zinc-900 border border-zinc-800 text-xs font-medium text-blue-400 mb-6 w-fit hover:border-blue-500/30 transition-colors duration-300">
-              <span className="flex h-2 w-2 rounded-full bg-blue-500 animate-pulse" />
-              Web Development Agency
+            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#111111] border border-[#242424] text-[11px] font-mono tracking-widest text-[#929292] uppercase">
+              <span className="w-2 h-2 rounded-full bg-[#B6FF00] shadow-[0_0_8px_#B6FF00] animate-pulse" />
+              <span>INDEPENDENT DIGITAL TECHNOLOGY STUDIO</span>
             </div>
           </motion.div>
 
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.15 }}
-            className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight bg-clip-text text-transparent bg-linear-to-b from-white to-neutral-400 leading-[1.1]"
-          >
-            We Build Digital <br />
-            <span className="text-gradient-primary">Experiences</span> That <br className="hidden sm:inline" />
-            Grow Businesses.
-          </motion.h1>
+          {/* Exact Primary Headline: WE BUILD. YOU GROW. BEYOND. */}
+          <div className="flex flex-col font-black tracking-tight leading-[0.92] select-none text-[clamp(2.75rem,7.5vw,6.5rem)]">
+            <motion.span
+              style={{ y: yHeadline1 }}
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+              className="text-[#F5F5F5]"
+            >
+              WE BUILD.
+            </motion.span>
+            <motion.span
+              style={{ y: yHeadline2 }}
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+              className="text-[#F5F5F5]"
+            >
+              YOU GROW.
+            </motion.span>
+            <motion.span
+              style={{ y: yHeadline3 }}
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
+              className="text-[#B6FF00] drop-shadow-[0_0_35px_rgba(182,255,0,0.25)]"
+            >
+              BEYOND.
+            </motion.span>
+          </div>
 
+          {/* Supporting Description */}
           <motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-            className="mt-6 text-base sm:text-lg text-neutral-400 max-w-xl leading-relaxed"
+            transition={{ duration: 0.6, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
+            className="mt-6 sm:mt-8 text-base sm:text-lg text-[#929292] max-w-xl leading-relaxed"
           >
-            Techie Guys Technologies creates premium websites and powerful web applications designed to attract customers, build trust and help businesses grow online.
+            Exceptional websites. Intelligent applications. AI-powered experiences. Built for ambitious businesses.
           </motion.p>
 
           {/* Action CTAs */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.45 }}
-            className="mt-8 flex flex-col sm:flex-row gap-4 relative z-20"
+            transition={{ duration: 0.6, delay: 0.5, ease: [0.16, 1, 0.3, 1] }}
+            className="mt-8 sm:mt-10 flex flex-col sm:flex-row items-stretch sm:items-center gap-4 relative z-20"
           >
-            <a
-              href="#contact"
-              onClick={handleQuoteClick}
-              className="inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold transition-all duration-200 transform hover:scale-[1.02] shadow-lg shadow-blue-500/25 hover:shadow-blue-500/35 cursor-pointer text-center"
+            {/* Primary CTA */}
+            <Link
+              href="/#contact"
+              onClick={(e) => handleSmoothScroll(e, 'contact')}
+              className="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl bg-[#B6FF00] hover:bg-[#CCFF40] text-[#050505] font-extrabold text-sm tracking-wide transition-all duration-200 shadow-lg shadow-[#B6FF00]/15 hover:shadow-[#B6FF00]/30 hover:scale-[1.02] active:scale-95 cursor-pointer text-center"
             >
-              Get Free Quote
-            </a>
-            <a
-              href="#portfolio"
-              onClick={handleExploreClick}
-              className="inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-zinc-900/80 hover:bg-zinc-800 border border-zinc-800 text-zinc-300 hover:text-white font-semibold transition-all duration-200 cursor-pointer text-center"
+              <span>Start a Project</span>
+              <ArrowUpRight className="w-4 h-4 stroke-[2.5]" />
+            </Link>
+
+            {/* Secondary CTA */}
+            <Link
+              href="/#portfolio"
+              onClick={(e) => handleSmoothScroll(e, 'portfolio')}
+              className="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl bg-[#111111] hover:bg-[#161616] border border-[#353535] hover:border-[#B6FF00]/40 text-[#F5F5F5] font-semibold text-sm tracking-wide transition-all duration-200 cursor-pointer text-center"
             >
-              Explore Our Work
-            </a>
+              <span>Explore Our Work</span>
+              <ArrowRight className="w-4 h-4 text-[#929292]" />
+            </Link>
           </motion.div>
 
-          {/* Trust Indicators */}
+          {/* Supporting Brand Label */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ duration: 0.8, delay: 0.6 }}
-            className="mt-10 pt-6 border-t border-zinc-900/60 grid grid-cols-2 gap-y-3 gap-x-4"
+            transition={{ duration: 0.6, delay: 0.65 }}
+            className="mt-10 sm:mt-12 pt-6 border-t border-[#242424] flex items-center gap-3 text-[11px] font-mono tracking-[0.25em] text-[#929292] uppercase"
           >
-            {[
-              "Premium Design",
-              "Mobile First",
-              "Fast Performance",
-              "Business Focused",
-            ].map((indicator) => (
-              <div key={indicator} className="flex items-center gap-2 text-sm text-neutral-400">
-                <Check className="w-4 h-4 text-blue-500 shrink-0" />
-                <span>{indicator}</span>
-              </div>
-            ))}
+            <span>DESIGN</span>
+            <span className="text-[#353535]">/</span>
+            <span>DEVELOPMENT</span>
+            <span className="text-[#353535]">/</span>
+            <span className="text-[#B6FF00]">INTELLIGENCE</span>
           </motion.div>
-        </motion.div>
-
-        {/* Right 3D Visual Column */}
-        <div className="w-full md:flex-1 h-[45vh] md:h-full relative bg-radial from-zinc-900/20 to-black select-none order-1 md:order-2 pt-20 md:pt-0">
-          <div className="absolute inset-y-0 left-[0%] md:left-[10%] right-[-20%] md:right-[-50%] z-0 w-[120%] md:w-[140%] h-full">
-            <SplineScene
-              scene="https://prod.spline.design/kZDDjO5HuC9GJUM2/scene.splinecode"
-              className="w-full h-full object-cover"
-            />
-          </div>
-          {/* Subtle overlay gradients to blend the 3D scene */}
-          <div className="absolute inset-0 bg-linear-to-t from-background via-transparent to-transparent pointer-events-none md:hidden" />
-          <div className="absolute inset-0 bg-linear-to-r from-background via-transparent to-transparent pointer-events-none hidden md:block" />
         </div>
-      </div>
+
+        {/* Right Column: Signature Futuristic Sculptural TG Monogram */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.92, filter: 'blur(8px)' }}
+          animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
+          transition={{ duration: 0.8, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
+          className="w-full lg:w-1/2 flex items-center justify-center order-1 lg:order-2"
+        >
+          <TgMonogram />
+        </motion.div>
+      </motion.div>
     </section>
   );
 }

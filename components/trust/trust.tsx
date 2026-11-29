@@ -2,115 +2,133 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Paintbrush, Smartphone, Zap, Layers } from 'lucide-react';
+import { Paintbrush, Cpu, Bot, TrendingUp } from 'lucide-react';
 import { Card } from '@/components/ui/card';
 
 export function Trust() {
-  const cards = [
+  const pillars = [
     {
-      title: "Premium Design",
-      description: "Modern, bespoke interfaces designed strictly around your unique brand identity.",
+      num: '01',
+      title: 'Bespoke Design',
+      description: 'Custom, high-fidelity interfaces sculpted strictly around your unique brand identity and customer psychology.',
       icon: Paintbrush,
-      color: "text-blue-500",
-      bgGlow: "rgba(59, 130, 246, 0.03)"
     },
     {
-      title: "Mobile First",
-      description: "Flawless screen responsiveness engineered across mobile, tablet, and desktop viewports.",
-      icon: Smartphone,
-      color: "text-purple-500",
-      bgGlow: "rgba(139, 92, 246, 0.03)"
+      num: '02',
+      title: 'Advanced Engineering',
+      description: 'Next.js App Router, React 19, and cloud-edge infrastructure built for sub-second speeds and flawless uptime.',
+      icon: Cpu,
     },
     {
-      title: "Fast Performance",
-      description: "High-performance loaders and optimized structures built to secure high Google Lighthouse ratings.",
-      icon: Zap,
-      color: "text-amber-500",
-      bgGlow: "rgba(245, 158, 11, 0.03)"
+      num: '03',
+      title: 'Artificial Intelligence',
+      description: 'Multilingual conversational voice agents and automated data pipelines that turn standard websites into intelligent workforce assets.',
+      icon: Bot,
     },
     {
-      title: "Scalable Architecture",
-      description: "Modular development foundations prepared to adapt as your corporate operations expand.",
-      icon: Layers,
-      color: "text-emerald-500",
-      bgGlow: "rgba(16, 185, 129, 0.03)"
-    }
+      num: '04',
+      title: 'Measurable Impact',
+      description: 'Engineered with SEO structured data, conversion funnels, and enterprise scalability to accelerate real commercial growth.',
+      icon: TrendingUp,
+    },
   ];
 
   const containerVariants = {
     hidden: {},
     visible: {
       transition: {
-        staggerChildren: 0.1
-      }
-    }
+        staggerChildren: 0.12,
+      },
+    },
   };
 
   const cardVariants = {
     hidden: { opacity: 0, y: 30 },
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] as any } }
+    visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] as any } },
   };
 
   return (
-    <section id="trust" className="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 overflow-hidden scroll-mt-20">
-      {/* Background glow strip */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-150 h-87.5 bg-blue-500/5 rounded-full blur-[150px] pointer-events-none" />
+    <section
+      id="manifesto"
+      className="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 sm:py-32 overflow-hidden scroll-mt-20 border-t border-[#161616]"
+    >
+      {/* Background Subtle Lime Light Flare */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[550px] h-[300px] bg-[#B6FF00]/5 rounded-full blur-[180px] pointer-events-none" />
 
-      {/* Header */}
-      <div className="text-center max-w-3xl mx-auto mb-16 relative z-10">
-        <motion.h2
-          initial={{ opacity: 0, y: 20 }}
+      {/* Editorial Brand Manifesto */}
+      <div className="max-w-4xl mx-auto mb-20 text-center relative z-10">
+        <motion.div
+          initial={{ opacity: 0, y: 15 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.6 }}
-          className="text-3xl sm:text-4xl font-extrabold tracking-tight bg-clip-text text-transparent bg-linear-to-b from-white to-neutral-400"
+          viewport={{ once: true, margin: '-80px' }}
+          transition={{ duration: 0.5 }}
+          className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#111111] border border-[#242424] text-[11px] font-mono tracking-widest text-[#B6FF00] uppercase mb-6"
         >
-          Built to Make Your Business Look Better Online.
+          <span>THE TECHIEGUYS MANIFESTO</span>
+        </motion.div>
+
+        <motion.h2
+          initial={{ opacity: 0, y: 25 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-80px' }}
+          transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+          className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-[#F5F5F5] leading-[1.1]"
+        >
+          We don&apos;t just build websites.{' '}
+          <span className="text-[#B6FF00] inline-block">We build what&apos;s next.</span>
         </motion.h2>
+
         <motion.p
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.6, delay: 0.15 }}
-          className="mt-4 text-base sm:text-lg text-neutral-400 leading-relaxed"
+          viewport={{ once: true, margin: '-80px' }}
+          transition={{ duration: 0.6, delay: 0.2 }}
+          className="mt-6 text-base sm:text-xl text-[#929292] max-w-2xl mx-auto leading-relaxed"
         >
-          Techie Guys combines strategy, design, and technology to create digital experiences that don&apos;t just look good — they help businesses make a stronger first impression.
+          TechieGuys brings together design, technology, and artificial intelligence to create digital experiences that help businesses move forward.
         </motion.p>
       </div>
 
-      {/* Grid of Cards */}
+      {/* 4 Architectural Cards */}
       <motion.div
         variants={containerVariants}
         initial="hidden"
         whileInView="visible"
-        viewport={{ once: true, margin: "-100px" }}
+        viewport={{ once: true, margin: '-60px' }}
         className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 relative z-10"
       >
-        {cards.map((card, idx) => {
-          const Icon = card.icon;
+        {pillars.map((pillar) => {
+          const Icon = pillar.icon;
           return (
-            <motion.div key={idx} variants={cardVariants}>
-              <Card
-                className="h-full glass-panel glass-panel-hover p-8 rounded-xl border border-zinc-800/80 bg-zinc-950/40 relative overflow-hidden group"
-                style={{
-                  background: `radial-gradient(circle at 10% 10%, ${card.bgGlow}, transparent 50%), rgba(10, 10, 12, 0.7)`
-                }}
-              >
-                {/* Accent line overlay */}
-                <div className="absolute top-0 left-0 w-full h-0.5 bg-linear-to-r from-transparent via-zinc-800 to-transparent group-hover:via-blue-500/50 transition-all duration-500" />
-                
-                {/* Icon box */}
-                <div className={`p-3 rounded-lg bg-zinc-900 border border-zinc-800/60 w-fit mb-6 ${card.color} transition-transform duration-300 group-hover:scale-110`}>
-                  <Icon className="w-6 h-6" />
+            <motion.div key={pillar.num} variants={cardVariants}>
+              <Card className="h-full p-8 rounded-2xl bg-[#111111] border border-[#242424] hover:border-[#353535] hover:bg-[#161616] transition-all duration-300 relative group overflow-hidden flex flex-col justify-between">
+                {/* Subtle top edge glow on hover */}
+                <div className="absolute top-0 left-0 right-0 h-[1.5px] bg-gradient-to-r from-transparent via-[#B6FF00]/0 to-transparent group-hover:via-[#B6FF00]/60 transition-all duration-500" />
+
+                <div>
+                  <div className="flex items-center justify-between mb-8">
+                    <span className="text-xs font-mono font-bold tracking-widest text-[#929292] group-hover:text-[#B6FF00] transition-colors">
+                      {pillar.num}
+                    </span>
+                    <div className="w-10 h-10 rounded-xl bg-[#161616] border border-[#242424] flex items-center justify-center text-[#929292] group-hover:text-[#B6FF00] group-hover:border-[#B6FF00]/30 transition-all duration-300">
+                      <Icon className="w-5 h-5" />
+                    </div>
+                  </div>
+
+                  <h3 className="text-lg font-bold text-[#F5F5F5] tracking-wide mb-3 group-hover:text-white">
+                    {pillar.title}
+                  </h3>
+
+                  <p className="text-sm text-[#929292] leading-relaxed">
+                    {pillar.description}
+                  </p>
                 </div>
 
-                <h3 className="text-lg font-bold text-white mb-3 tracking-wide">
-                  {card.title}
-                </h3>
-                <p className="text-sm text-neutral-400 leading-relaxed">
-                  {card.description}
-                </p>
+                <div className="mt-6 pt-4 border-t border-[#1a1a1a] flex items-center gap-1.5 text-[11px] font-mono text-[#929292] group-hover:text-[#B6FF00] transition-colors">
+                  <span>DISCOVER</span>
+                  <span>→</span>
+                </div>
               </Card>
             </motion.div>
           );
@@ -119,4 +137,5 @@ export function Trust() {
     </section>
   );
 }
+
 export default Trust;

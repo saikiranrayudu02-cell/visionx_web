@@ -1,191 +1,130 @@
 'use client';
 
-import React from 'react';
+import React, { useRef } from 'react';
 import { motion, useScroll } from 'framer-motion';
-import { useRef } from 'react';
+import { Card } from '@/components/ui/card';
 
 export function Process() {
   const sectionRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: sectionRef,
-    offset: ["start end", "end center"]
+    offset: ['start end', 'end center'],
   });
 
   const steps = [
     {
-      num: "01",
-      title: "Discovery",
-      description: "We deep-dive into understanding your target audience, business model, visual competitors, and core conversion requirements to structure a qualified proposal.",
-      details: ["Competitor Analysis", "Audience Persona Study", "Feature Mapping"]
+      num: '01',
+      title: 'Discover',
+      tagline: 'Understand the business, audience, goals, and requirements.',
+      deliverables: ['Audience Persona Study', 'Competitive Analysis', 'Conversion Architecture Mapping'],
     },
     {
-      num: "02",
-      title: "Strategy",
-      description: "We map the complete user journey, visual wireframes, information architecture, and technical database planning to maximize sales conversions.",
-      details: ["User Flow Mapping", "Sitemap Definitions", "CTA Funnel Layouts"]
+      num: '02',
+      title: 'Design',
+      tagline: 'Develop the creative direction, user experience, and visual identity.',
+      deliverables: ['Bespoke High-Fidelity UI', 'Design Token Foundations', 'Mobile & Desktop Prototyping'],
     },
     {
-      num: "03",
-      title: "Design",
-      description: "We establish a high-end visual style. You receive responsive UI mockups showing desktop, tablet, and mobile views before a single line of code is written.",
-      details: ["High-Fidelity UI Layouts", "Bespoke Design Token Definition", "Responsive Screen Reviews"]
+      num: '03',
+      title: 'Develop',
+      tagline: 'Build reliable, scalable, high-performance digital solutions.',
+      deliverables: ['Next.js App Router & React 19', 'Strict TypeScript Architecture', 'Database & API Integrations'],
     },
     {
-      num: "04",
-      title: "Development",
-      description: "We transform design files into a high-performance website. Using clean Next.js/TypeScript architecture, we build fast interfaces that load instantly.",
-      details: ["Next.js & React Coding", "Clean TypeScript Systems", "Interactive Micro-Animations"]
+      num: '04',
+      title: 'Launch',
+      tagline: 'Test, optimize, and deliver the final experience.',
+      deliverables: ['100/100 Lighthouse Audit', 'Cross-Device QA & Validation', 'Search Engine Robots & Sitemaps'],
     },
     {
-      num: "05",
-      title: "Testing",
-      description: "We conduct QA reviews testing browser compatibility (Safari, Chrome, Firefox), responsive layouts (320px up to 4K), form validations, and Google Lighthouse scores.",
-      details: ["Cross-Device Responsive QA", "Lighthouse Optimization", "Link & Navigation Audits"]
+      num: '05',
+      title: 'Evolve',
+      tagline: 'Support continued improvement, monitoring, and scaling.',
+      deliverables: ['Telemetry & Performance Tracking', 'Feature Iterations', 'Ongoing Technical Support'],
     },
-    {
-      num: "06",
-      title: "Launch",
-      description: "Your product goes live. We configure host systems, analytics trackers, robots configurations, and deliver full post-launch documentation to keep the site scaling.",
-      details: ["Domain & Hosting Hookups", "Analytics Integration", "SEO Robots Configuration"]
-    }
   ];
 
-  const cardVariants = {
-    hidden: { opacity: 0, y: 30 },
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] as any } }
-  };
-
   return (
-    <section ref={sectionRef} id="process" className="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 scroll-mt-20">
-      {/* Background ambient light */}
-      <div className="absolute top-1/4 left-1/3 w-80 h-80 bg-blue-500/5 rounded-full blur-[100px] pointer-events-none" />
+    <section ref={sectionRef} id="process" className="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 sm:py-32 scroll-mt-20 border-t border-[#161616]">
+      {/* Background Subtle Lime Glow */}
+      <div className="absolute top-1/4 left-1/3 w-[450px] h-[450px] bg-[#172600]/25 rounded-full blur-[180px] pointer-events-none" />
 
       {/* Header */}
-      <div className="text-center max-w-3xl mx-auto mb-20 relative z-10">
-        <motion.div
-          initial={{ opacity: 0, y: 15 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.5 }}
-          className="text-xs font-semibold tracking-wider text-blue-500 uppercase mb-3"
-        >
-          OUR METHODOLOGY
-        </motion.div>
-        <motion.h2
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.6 }}
-          className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white"
-        >
-          From Idea To Launch.
-        </motion.h2>
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.6, delay: 0.15 }}
-          className="mt-4 text-base sm:text-lg text-neutral-400 max-w-2xl mx-auto leading-relaxed"
-        >
-          Our development pipeline is structured to minimize friction, maintain constant visibility, and guarantee premium code quality at every milestone.
-        </motion.p>
+      <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 sm:mb-20 relative z-10 border-b border-[#242424] pb-8">
+        <div>
+          <div className="inline-flex items-center gap-2 text-xs font-mono tracking-widest text-[#B6FF00] uppercase mb-4">
+            <span>05 / HOW WE WORK</span>
+          </div>
+          <h2 className="text-3xl sm:text-5xl font-black tracking-tight text-[#F5F5F5] leading-tight">
+            From idea{' '}
+            <span className="text-[#B6FF00]">to impact.</span>
+          </h2>
+        </div>
+        <p className="mt-4 md:mt-0 text-sm sm:text-base text-[#929292] max-w-md leading-relaxed">
+          A disciplined engineering workflow structured to eliminate delays, maintain total transparency, and launch exceptional products.
+        </p>
       </div>
 
-      {/* Vertical Timeline Layout */}
-      <div className="relative max-w-4xl mx-auto z-10">
-        {/* Central timeline line */}
-        <motion.div 
-          className="absolute left-4 sm:left-1/2 top-4 bottom-4 w-0.5 bg-linear-to-b from-blue-500 via-purple-500 to-zinc-900 origin-top hidden sm:block" 
+      {/* Timeline Layout */}
+      <div className="relative max-w-5xl mx-auto z-10">
+        {/* Central Vertical Line for Desktop */}
+        <motion.div
+          className="absolute left-8 lg:left-1/2 top-4 bottom-4 w-[2px] bg-[#B6FF00] origin-top hidden sm:block shadow-[0_0_10px_#B6FF00]"
           style={{ scaleY: scrollYProgress }}
         />
+        <div className="absolute left-8 lg:left-1/2 top-4 bottom-4 w-[2px] bg-[#242424] hidden sm:block -z-10" />
 
-        {/* Steps Grid */}
-        <div className="flex flex-col gap-12 sm:gap-16">
+        <div className="space-y-12 sm:space-y-16">
           {steps.map((step, idx) => {
-            const isLeft = idx % 2 === 0;
+            const isEven = idx % 2 === 0;
+
             return (
-              <div key={step.num} className="relative flex flex-col sm:flex-row items-stretch w-full">
-                {/* Timeline Dot Indicator */}
-                <motion.div 
-                  initial={{ scale: 0.8, opacity: 0.5 }}
-                  whileInView={{ scale: 1.2, opacity: 1 }}
-                  viewport={{ once: false, margin: "-100px" }}
-                  transition={{ duration: 0.4 }}
-                  className="absolute left-4 sm:left-1/2 top-6 h-4 w-4 rounded-full bg-black border-2 border-blue-500 -translate-x-1/2 hidden sm:block z-20 shadow-[0_0_12px_rgba(59,130,246,0.6)]" 
-                />
-
-                {/* Left space filler for alternating layout */}
-                <div className={`w-full sm:w-1/2 pr-0 sm:pr-12 flex ${isLeft ? 'justify-start sm:justify-end' : 'hidden sm:flex order-last justify-start pl-12'}`}>
-                  {isLeft && (
-                    <motion.div
-                      variants={cardVariants}
-                      initial="hidden"
-                      whileInView="visible"
-                      viewport={{ once: true, margin: "-80px" }}
-                      className="w-full text-left sm:text-right"
-                    >
-                      <span className="text-sm font-mono font-bold text-blue-500 block mb-2">{step.num}</span>
-                      <h3 className="text-xl font-bold text-white mb-3 tracking-wide">{step.title}</h3>
-                      <p className="text-sm text-neutral-400 leading-relaxed max-w-md ml-auto">{step.description}</p>
-                      
-                      <div className="flex flex-wrap gap-2 justify-start sm:justify-end mt-4">
-                        {step.details.map((detail) => (
-                          <span key={detail} className="px-2 py-0.5 rounded-full bg-zinc-900 border border-zinc-800 text-[10px] text-zinc-400">
-                            {detail}
-                          </span>
-                        ))}
-                      </div>
-                    </motion.div>
-                  )}
+              <motion.div
+                key={step.num}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-60px' }}
+                transition={{ duration: 0.6, delay: idx * 0.1, ease: [0.16, 1, 0.3, 1] }}
+                className={`relative flex flex-col sm:flex-row items-center ${
+                  isEven ? 'lg:flex-row-reverse' : ''
+                }`}
+              >
+                {/* Step Circle Indicator */}
+                <div className="absolute left-8 lg:left-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-[#050505] border-2 border-[#B6FF00] shadow-[0_0_12px_#B6FF00] items-center justify-center hidden sm:flex z-20">
+                  <div className="w-2 h-2 rounded-full bg-[#B6FF00]" />
                 </div>
 
-                {/* Right space filler for alternating layout */}
-                <div className={`w-full sm:w-1/2 pl-8 sm:pl-12 flex ${!isLeft ? 'justify-start' : 'hidden sm:flex order-first justify-end pr-12'}`}>
-                  {!isLeft && (
-                    <motion.div
-                      variants={cardVariants}
-                      initial="hidden"
-                      whileInView="visible"
-                      viewport={{ once: true, margin: "-80px" }}
-                      className="w-full text-left"
-                    >
-                      <span className="text-sm font-mono font-bold text-blue-500 block mb-2">{step.num}</span>
-                      <h3 className="text-xl font-bold text-white mb-3 tracking-wide">{step.title}</h3>
-                      <p className="text-sm text-neutral-400 leading-relaxed max-w-md">{step.description}</p>
-                      
-                      <div className="flex flex-wrap gap-2 justify-start mt-4">
-                        {step.details.map((detail) => (
-                          <span key={detail} className="px-2 py-0.5 rounded-full bg-zinc-900 border border-zinc-800 text-[10px] text-zinc-400">
-                            {detail}
-                          </span>
-                        ))}
-                      </div>
-                    </motion.div>
-                  )}
-                </div>
+                {/* Content Card */}
+                <div className={`w-full sm:w-[calc(50%-40px)] ${isEven ? 'lg:ml-auto' : 'lg:mr-auto'}`}>
+                  <Card className="p-8 rounded-3xl bg-[#111111] border border-[#242424] hover:border-[#353535] hover:bg-[#161616] transition-all duration-300 group">
+                    <div className="flex items-center justify-between mb-4">
+                      <span className="text-3xl font-black font-mono text-[#353535] group-hover:text-[#B6FF00] transition-colors">
+                        {step.num}
+                      </span>
+                      <span className="text-xs font-mono font-bold tracking-widest text-[#B6FF00] uppercase">
+                        PHASE {step.num}
+                      </span>
+                    </div>
 
-                {/* Mobile-only layout fallback rendering (if not desktop) */}
-                <div className="sm:hidden pl-8 w-full text-left">
-                  <motion.div
-                    variants={cardVariants}
-                    initial="hidden"
-                    whileInView="visible"
-                    viewport={{ once: true, margin: "-80px" }}
-                  >
-                    <span className="text-xs font-mono font-bold text-blue-500 block mb-1">{step.num}</span>
-                    <h3 className="text-lg font-bold text-white mb-2 tracking-wide">{step.title}</h3>
-                    <p className="text-xs text-neutral-400 leading-relaxed mb-3">{step.description}</p>
-                    <div className="flex flex-wrap gap-2">
-                      {step.details.map((detail) => (
-                        <span key={detail} className="px-2 py-0.5 rounded-full bg-zinc-900 border border-zinc-800 text-[9px] text-zinc-400">
-                          {detail}
-                        </span>
+                    <h3 className="text-xl sm:text-2xl font-bold text-[#F5F5F5] group-hover:text-white transition-colors mb-2">
+                      {step.title}
+                    </h3>
+
+                    <p className="text-xs sm:text-sm text-[#929292] leading-relaxed mb-6">
+                      {step.tagline}
+                    </p>
+
+                    <div className="pt-4 border-t border-[#1e1e1e] space-y-2">
+                      {step.deliverables.map((item) => (
+                        <div key={item} className="flex items-center gap-2 text-xs font-mono text-[#929292]">
+                          <span className="text-[#B6FF00] font-bold">›</span>
+                          <span>{item}</span>
+                        </div>
                       ))}
                     </div>
-                  </motion.div>
+                  </Card>
                 </div>
-              </div>
+              </motion.div>
             );
           })}
         </div>
@@ -193,4 +132,5 @@ export function Process() {
     </section>
   );
 }
+
 export default Process;

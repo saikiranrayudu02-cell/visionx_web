@@ -2,163 +2,128 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Eye, Code, Smartphone, Rocket, MessageSquare, HeartHandshake } from 'lucide-react';
+import { Eye, Code2, Smartphone, Rocket, MessageSquare, HeartHandshake } from 'lucide-react';
 import { Card } from '@/components/ui/card';
 
 export function WhyTechieGuys() {
   const points = [
     {
-      num: "01",
-      title: "We Think Beyond Design",
-      description: "A website must be more than just pretty. It is a business engine. We design with marketing hooks, user psychology, and conversion funnels to ensure your site generates revenue.",
+      num: '01',
+      title: 'We Think Beyond Design',
+      description: 'A website is not merely an aesthetic portfolio—it is an active commercial engine. We architect user journeys, visual hooks, and conversion funnels to ensure your digital platform generates measurable business revenue.',
       icon: Eye,
-      size: "md:col-span-2",
-      gradient: "from-blue-600/10 to-transparent"
+      size: 'lg:col-span-2',
     },
     {
-      num: "02",
-      title: "Modern Technology",
-      description: "We code using state-of-the-art architectures (Next.js, React, Server Components) that guarantee quick page loads and stable security.",
-      icon: Code,
-      size: "md:col-span-1",
-      gradient: "from-purple-600/10 to-transparent"
+      num: '02',
+      title: 'State-of-the-Art Architecture',
+      description: 'We build exclusively with modern production frameworks (Next.js App Router, React 19, TypeScript) that guarantee sub-second page loads, zero bloat, and enterprise security.',
+      icon: Code2,
+      size: 'lg:col-span-1',
     },
     {
-      num: "03",
-      title: "Mobile First",
-      description: "Over 60% of web traffic is mobile. We design mobile-responsive layouts from the ground up, verifying that interactions feel native on any smartphone screen.",
+      num: '03',
+      title: 'Mobile-First by Default',
+      description: 'More than 65% of customer traffic occurs on mobile devices. We engineer layouts mobile-first, ensuring tactile button states, frictionless navigation, and zero horizontal overflow.',
       icon: Smartphone,
-      size: "md:col-span-1",
-      gradient: "from-amber-600/10 to-transparent"
+      size: 'lg:col-span-1',
     },
     {
-      num: "04",
-      title: "Business Focused",
-      description: "We study your business goals first. Every CTA, feature, and visual accent is built to capture leads, sell products, or automate booking schedules based on your success metrics.",
+      num: '04',
+      title: 'Commercial Goal Alignment',
+      description: 'We evaluate your sales milestones before writing code. Every interactive button, CTA funnel, and section sequence is intentionally calibrated to capture qualified leads or close sales.',
       icon: Rocket,
-      size: "md:col-span-2",
-      gradient: "from-emerald-600/10 to-transparent"
+      size: 'lg:col-span-2',
     },
     {
-      num: "05",
-      title: "Direct Communication",
-      description: "No project managers or account executives filtering details. You speak directly with the engineers coding your website to get precise solutions faster.",
+      num: '05',
+      title: 'Direct Technical Access',
+      description: 'No middle managers or account executives filtering details. You collaborate directly with senior engineers and designers who understand your product requirements intimately.',
       icon: MessageSquare,
-      size: "md:col-span-1",
-      gradient: "from-indigo-600/10 to-transparent"
+      size: 'lg:col-span-1',
     },
     {
-      num: "06",
-      title: "Long-Term Partnership",
-      description: "We don't disappear after launch. We provide reliable maintenance support, analytics reviews, and iterative upgrades to scale your site as your operations grow.",
+      num: '06',
+      title: 'Long-Term Evolution',
+      description: 'We do not vanish after deployment. We provide continuous technical maintenance, performance monitoring, and iterative enhancements as your business expands.',
       icon: HeartHandshake,
-      size: "md:col-span-1",
-      gradient: "from-rose-600/10 to-transparent"
-    }
+      size: 'lg:col-span-2',
+    },
   ];
 
   const containerVariants = {
     hidden: {},
     visible: {
       transition: {
-        staggerChildren: 0.1
-      }
-    }
+        staggerChildren: 0.08,
+      },
+    },
   };
 
   const cardVariants = {
     hidden: { opacity: 0, y: 25 },
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] as any } }
+    visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] as any } },
   };
 
   return (
-    <section id="why-techie-guys" className="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 scroll-mt-20">
-      {/* Background ambient light */}
-      <div className="absolute top-1/2 left-0 w-80 h-80 bg-blue-500/5 rounded-full blur-[100px] pointer-events-none" />
+    <section id="why-techie-guys" className="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 sm:py-32 scroll-mt-20 border-t border-[#161616]">
+      {/* Background Subtle Accent */}
+      <div className="absolute top-1/2 left-0 w-[400px] h-[400px] bg-[#172600]/20 rounded-full blur-[180px] pointer-events-none" />
 
       {/* Header */}
-      <div className="max-w-3xl mb-16 relative z-10">
-        <motion.div
-          initial={{ opacity: 0, y: 15 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.5 }}
-          className="text-xs font-semibold tracking-wider text-blue-500 uppercase mb-3"
-        >
-          OUR PHILOSOPHY
-        </motion.div>
-        <motion.h2
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.6 }}
-          className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight"
-        >
-          Why Businesses Choose Techie Guys
-        </motion.h2>
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.6, delay: 0.15 }}
-          className="mt-4 text-base sm:text-lg text-neutral-400 leading-relaxed"
-        >
-          We operate at the intersection of aesthetic design, high-performance software engineering, and digital growth strategy.
-        </motion.p>
+      <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 sm:mb-20 relative z-10 border-b border-[#242424] pb-8">
+        <div>
+          <div className="inline-flex items-center gap-2 text-xs font-mono tracking-widest text-[#B6FF00] uppercase mb-4">
+            <span>06 / THE TECHIEGUYS STANDARD</span>
+          </div>
+          <h2 className="text-3xl sm:text-5xl font-black tracking-tight text-[#F5F5F5] leading-tight">
+            Why ambitious businesses{' '}
+            <span className="text-[#B6FF00]">partner with us.</span>
+          </h2>
+        </div>
+        <p className="mt-4 md:mt-0 text-sm sm:text-base text-[#929292] max-w-md leading-relaxed">
+          We combine engineering rigor with high-craft design to build technology that moves modern companies forward.
+        </p>
       </div>
 
-      {/* Bento Grid */}
+      {/* Grid of Differentiator Bento Cards */}
       <motion.div
         variants={containerVariants}
         initial="hidden"
         whileInView="visible"
-        viewport={{ once: true, margin: "-100px" }}
-        className="grid grid-cols-1 md:grid-cols-3 gap-6 relative z-10"
+        viewport={{ once: true, margin: '-60px' }}
+        className="grid grid-cols-1 lg:grid-cols-3 gap-6 relative z-10"
       >
         {points.map((point) => {
           const Icon = point.icon;
+
           return (
-            <motion.div
-              key={point.num}
-              variants={cardVariants}
-              className={`${point.size} flex`}
-            >
-              <Card
-                className="w-full glass-panel premium-glowing-card hover:-translate-y-1.5 transition-all duration-300 p-8 rounded-2xl border border-zinc-800 bg-zinc-950/20 flex flex-col justify-between relative overflow-hidden group"
-                style={{
-                  background: `radial-gradient(circle at 15% 15%, ${point.gradient}, transparent 50%), rgba(10, 10, 12, 0.7)`
-                }}
-              >
-                {/* Hover Moving Glow Overlay */}
-                <div 
-                  className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
-                  style={{
-                    background: `radial-gradient(circle at 50% 50%, ${point.gradient}, transparent 60%)`
-                  }}
-                />
-
-                {/* Accent top border glow */}
-                <div className="absolute top-0 left-0 w-full h-0.5 bg-linear-to-r from-transparent via-zinc-800 to-transparent group-hover:via-blue-500/40 transition-all duration-500" />
-
-                <div className="flex items-start justify-between mb-6 relative z-10">
-                  {/* Icon */}
-                  <div className="p-3 rounded-xl bg-zinc-900 border border-zinc-800 text-blue-400 group-hover:scale-110 group-hover:text-blue-300 transition-all duration-300">
-                    <Icon className="w-5 h-5" />
+            <motion.div key={point.num} variants={cardVariants} className={`${point.size} flex`}>
+              <Card className="w-full p-8 sm:p-10 rounded-3xl bg-[#111111] border border-[#242424] hover:border-[#353535] hover:bg-[#161616] transition-all duration-300 flex flex-col justify-between group">
+                <div>
+                  <div className="flex items-center justify-between mb-6">
+                    <span className="text-2xl font-mono font-black text-[#353535] group-hover:text-[#B6FF00] transition-colors">
+                      {point.num}
+                    </span>
+                    <div className="w-10 h-10 rounded-xl bg-[#161616] border border-[#242424] flex items-center justify-center text-[#929292] group-hover:text-[#B6FF00] group-hover:border-[#B6FF00]/40 transition-all">
+                      <Icon className="w-5 h-5" />
+                    </div>
                   </div>
-                  {/* Number identifier */}
-                  <span className="text-sm font-mono text-zinc-700 group-hover:text-blue-500/50 group-hover:translate-x-0.5 transition-all duration-300">
-                    {point.num}
-                  </span>
-                </div>
 
-                <div className="relative z-10">
-                  <h3 className="text-xl font-bold text-white mb-3 tracking-wide group-hover:text-blue-400 transition-colors duration-300">
+                  <h3 className="text-xl font-bold text-[#F5F5F5] group-hover:text-white transition-colors mb-3">
                     {point.title}
                   </h3>
-                  <p className="text-sm text-neutral-400 leading-relaxed">
+
+                  <p className="text-xs sm:text-sm text-[#929292] leading-relaxed">
                     {point.description}
                   </p>
+                </div>
+
+                <div className="mt-6 pt-4 border-t border-[#1a1a1a] flex items-center gap-1.5 text-[10px] font-mono text-[#929292] group-hover:text-[#B6FF00] transition-colors">
+                  <span>DISCIPLINES</span>
+                  <span>/</span>
+                  <span>CORE PRINCIPLE</span>
                 </div>
               </Card>
             </motion.div>
@@ -168,5 +133,5 @@ export function WhyTechieGuys() {
     </section>
   );
 }
+
 export default WhyTechieGuys;
-export const WhyVisionX = WhyTechieGuys;

@@ -1,6 +1,6 @@
 import { ImageResponse } from 'next/og';
 
-export const alt = 'Techie Guys Technologies — Custom Websites, Web Applications & AI Voice Agents';
+export const alt = 'TechieGuys — Digital Technology Studio | We Build. You Grow. Beyond.';
 export const size = {
   width: 1200,
   height: 630,
@@ -18,8 +18,8 @@ export default async function Image() {
           flexDirection: 'column',
           justifyContent: 'space-between',
           padding: '64px',
-          background: 'linear-gradient(135deg, #050505 0%, #0b1120 60%, #111827 100%)',
-          color: '#ffffff',
+          background: 'linear-gradient(135deg, #050505 0%, #111111 60%, #172600 100%)',
+          color: '#f5f5f5',
           fontFamily: 'sans-serif',
         }}
       >
@@ -35,41 +35,57 @@ export default async function Image() {
               width: '14px',
               height: '14px',
               borderRadius: '9999px',
-              background: '#3b82f6',
+              background: '#b6ff00',
             }}
           />
           <span
             style={{
               fontSize: '26px',
               fontWeight: 800,
-              letterSpacing: '0.08em',
-              color: '#f8fafc',
+              letterSpacing: '0.12em',
+              color: '#f5f5f5',
+              display: 'flex',
             }}
           >
-            TECHIE <span style={{ color: '#3b82f6' }}>GUYS</span> TECHNOLOGIES
+            <span>TECHIE</span>
+            <span style={{ color: '#b6ff00' }}>GUYS</span>
+          </span>
+          <span
+            style={{
+              fontSize: '14px',
+              letterSpacing: '0.25em',
+              color: '#929292',
+              marginLeft: '8px',
+            }}
+          >
+            STUDIO
           </span>
         </div>
 
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '20px', maxWidth: '950px' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', maxWidth: '980px' }}>
           <div
             style={{
-              fontSize: '60px',
+              display: 'flex',
+              flexWrap: 'wrap',
+              fontSize: '68px',
               fontWeight: 900,
-              lineHeight: 1.1,
+              lineHeight: 1.05,
               letterSpacing: '-0.02em',
-              color: '#ffffff',
+              color: '#f5f5f5',
             }}
           >
-            We Build Digital Experiences That Grow Businesses.
+            <span>WE BUILD. YOU GROW.&nbsp;</span>
+            <span style={{ color: '#b6ff00' }}>BEYOND.</span>
           </div>
           <div
             style={{
-              fontSize: '26px',
+              fontSize: '24px',
               lineHeight: 1.4,
-              color: '#94a3b8',
+              color: '#929292',
+              display: 'flex',
             }}
           >
-            Custom Business Websites • E-Commerce Stores • Web Applications • Multilingual AI Voice Solutions
+            <span>Exceptional websites. Intelligent applications. AI-powered experiences. Built for ambitious businesses.</span>
           </div>
         </div>
 
@@ -78,15 +94,15 @@ export default async function Image() {
             display: 'flex',
             justifyContent: 'space-between',
             alignItems: 'center',
-            borderTop: '1px solid #1e293b',
+            borderTop: '1px solid #242424',
             paddingTop: '28px',
-            fontSize: '20px',
-            color: '#60a5fa',
+            fontSize: '18px',
+            color: '#929292',
             fontWeight: 600,
           }}
         >
-          <span>Next.js • TypeScript • Tailwind CSS • AI Automation</span>
-          <span>www.techieguys.in</span>
+          <span>DESIGN / DEVELOPMENT / INTELLIGENCE</span>
+          <span style={{ color: '#b6ff00' }}>www.techieguys.in</span>
         </div>
       </div>
     ),
@@ -95,4 +111,3 @@ export default async function Image() {
     }
   );
 }
-

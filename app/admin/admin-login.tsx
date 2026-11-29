@@ -8,50 +8,49 @@ import { loginAdmin, LoginResponse } from '@/app/actions/admin';
 const initialState: LoginResponse = {};
 
 const inputCls =
-  'w-full pl-10 pr-4 py-3 rounded-xl bg-zinc-900/60 border text-sm text-white ' +
-  'border-zinc-800 hover:border-zinc-700 ' +
-  'placeholder:text-zinc-650 ' +
+  'w-full pl-10 pr-4 py-3 rounded-xl bg-[#161616] border text-sm text-[#F5F5F5] ' +
+  'border-[#242424] hover:border-[#353535] ' +
+  'placeholder:text-[#555555] ' +
   'transition-all duration-200 ' +
-  'focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500/50';
+  'focus:outline-none focus:ring-1 focus:ring-[#B6FF00] focus:border-[#B6FF00]';
 
 const btnCls =
-  'w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl ' +
-  'transition-all duration-200 font-bold text-sm tracking-wide cursor-pointer ' +
-  'bg-blue-600 text-white shadow-lg ' +
-  'hover:bg-blue-500 hover:shadow-blue-500/25 hover:-translate-y-0.5 ' +
-  'disabled:bg-zinc-800 disabled:text-zinc-500 disabled:translate-y-0';
+  'w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl ' +
+  'transition-all duration-200 font-bold text-xs font-mono uppercase tracking-wider cursor-pointer ' +
+  'bg-[#B6FF00] text-[#050505] shadow-lg shadow-[#B6FF00]/15 ' +
+  'hover:bg-[#CCFF40] hover:scale-[1.01] active:scale-95 ' +
+  'disabled:bg-[#161616] disabled:text-[#555555] disabled:cursor-not-allowed';
 
 export function AdminLogin() {
   const [state, formAction, isPending] = useActionState(loginAdmin, initialState);
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-black px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+    <div className="min-h-screen flex items-center justify-center bg-[#050505] px-4 sm:px-6 lg:px-8 relative overflow-hidden">
       {/* Background ambient lighting */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-blue-500/10 rounded-full blur-[100px] pointer-events-none" />
-      <div className="absolute bottom-10 right-10 w-72 h-72 bg-purple-500/10 rounded-full blur-[100px] pointer-events-none" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-[#172600]/25 rounded-full blur-[160px] pointer-events-none" />
 
       <motion.div
         initial={{ opacity: 0, scale: 0.95, y: 10 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         transition={{ duration: 0.5 }}
-        className="w-full max-w-md"
+        className="w-full max-w-md relative z-10"
       >
         <div className="text-center mb-8">
-          <span className="text-xl font-extrabold tracking-wider text-white">
-            TECHIE<span className="text-blue-500"> GUYS</span>
+          <span className="text-xl font-extrabold tracking-wider text-[#F5F5F5]">
+            TECHIE<span className="text-[#B6FF00]">GUYS</span>
           </span>
-          <h2 className="mt-4 text-2xl font-bold tracking-tight text-white font-sans">
+          <h2 className="mt-4 text-2xl font-bold tracking-tight text-[#F5F5F5]">
             Admin Portal Access
           </h2>
-          <p className="mt-2 text-xs text-neutral-400 font-sans">
-            Please enter your username and password to view incoming quote leads.
+          <p className="mt-2 text-xs text-[#929292]">
+            Enter authorized credentials to access leads and telemetry.
           </p>
         </div>
 
-        <div className="glass-panel border border-zinc-800 bg-zinc-950/40 rounded-2xl p-6 sm:p-8 relative overflow-hidden shadow-2xl">
+        <div className="p-8 rounded-3xl bg-[#111111] border border-[#242424] shadow-2xl relative overflow-hidden">
           <form action={formAction} className="space-y-4">
             <div>
-              <label htmlFor="admin-username" className="block text-xs font-semibold text-neutral-400 mb-1.5 tracking-wide font-sans">
+              <label htmlFor="admin-username" className="block text-xs font-mono uppercase tracking-wider text-[#929292] mb-1.5">
                 Username
               </label>
               <div className="relative">
@@ -63,12 +62,12 @@ export function AdminLogin() {
                   placeholder="admin"
                   className={inputCls}
                 />
-                <User className="w-4 h-4 text-zinc-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <User className="w-4 h-4 text-[#737373] absolute left-3.5 top-1/2 -translate-y-1/2" />
               </div>
             </div>
 
             <div>
-              <label htmlFor="admin-password" className="block text-xs font-semibold text-neutral-400 mb-1.5 tracking-wide font-sans">
+              <label htmlFor="admin-password" className="block text-xs font-mono uppercase tracking-wider text-[#929292] mb-1.5">
                 Password
               </label>
               <div className="relative">
@@ -80,12 +79,12 @@ export function AdminLogin() {
                   placeholder="••••••••"
                   className={inputCls}
                 />
-                <Lock className="w-4 h-4 text-zinc-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <Lock className="w-4 h-4 text-[#737373] absolute left-3.5 top-1/2 -translate-y-1/2" />
               </div>
             </div>
 
             {state.error && (
-              <div className="flex items-center gap-2 p-3 rounded-xl bg-red-950/20 border border-red-500/20 text-red-400 text-xs">
+              <div className="flex items-center gap-2 p-3 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-xs font-mono">
                 <AlertCircle className="w-4 h-4 shrink-0" />
                 <span>{state.error}</span>
               </div>
@@ -98,8 +97,8 @@ export function AdminLogin() {
             >
               {isPending ? (
                 <>
-                  <Loader2 className="w-4 h-4 animate-spin" />
-                  <span>Verifying...</span>
+                  <Loader2 className="w-4 h-4 animate-spin text-[#050505]" />
+                  <span>Verifying Credentials...</span>
                 </>
               ) : (
                 <span>Access Dashboard</span>

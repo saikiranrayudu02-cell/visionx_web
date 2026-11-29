@@ -891,8 +891,8 @@ export function AdminDashboard({
   return (
     <div className="min-h-screen bg-black text-neutral-300 relative overflow-hidden flex">
       {/* Background decoration glows */}
-      <div className="absolute top-0 right-0 w-100 h-100 bg-blue-500/5 rounded-full blur-[150px] pointer-events-none" />
-      <div className="absolute bottom-0 left-0 w-100 h-100 bg-purple-500/5 rounded-full blur-[150px] pointer-events-none" />
+      <div className="absolute top-0 right-0 w-100 h-100 bg-[#172600]/20 rounded-full blur-[150px] pointer-events-none" />
+      <div className="absolute bottom-0 left-0 w-100 h-100 bg-[#B6FF00]/5 rounded-full blur-[150px] pointer-events-none" />
 
       {/* 1. SIDEBAR NAVIGATION */}
       <aside className={`${sidebarCollapsed ? 'w-20' : 'w-64'} border-r border-zinc-900 bg-zinc-950/60 backdrop-blur-xl flex flex-col justify-between shrink-0 z-20 transition-all duration-300`}>
@@ -901,14 +901,14 @@ export function AdminDashboard({
             {!sidebarCollapsed ? (
               <div className="flex items-center gap-2">
                 <span className="text-lg font-extrabold tracking-wider text-white">
-                  TECHIE<span className="text-blue-500"> GUYS</span>
+                  TECHIE<span className="text-[#B6FF00]">GUYS</span>
                 </span>
-                <span className="px-1.5 py-0.5 rounded-md bg-blue-500/10 border border-blue-500/20 text-[9px] font-extrabold text-blue-400 font-sans">
+                <span className="px-1.5 py-0.5 rounded-md bg-[#172600] border border-[#B6FF00]/30 text-[9px] font-extrabold text-[#B6FF00] font-sans">
                   CRM
                 </span>
               </div>
             ) : (
-              <span className="text-lg font-extrabold text-blue-500 mx-auto font-sans">TG</span>
+              <span className="text-lg font-extrabold text-[#B6FF00] mx-auto font-sans">TG</span>
             )}
             <button
               onClick={() => setSidebarCollapsed(!sidebarCollapsed)}

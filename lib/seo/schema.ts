@@ -15,7 +15,7 @@ export function getOrganizationSchema() {
     name: SITE_CONFIG.name,
     alternateName: [SITE_CONFIG.shortName, 'TechieGuys', 'techieguys.in'],
     url: SITE_URL,
-    logo: `${SITE_URL}/opengraph-image`,
+    logo: `${SITE_URL}/icon-512.png`,
     description: SITE_CONFIG.description,
     email: SITE_CONFIG.email,
     telephone: SITE_CONFIG.phone.replace(/\s+/g, ''),
