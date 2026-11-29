@@ -25,7 +25,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Unauthorized access' }, { status: 401 });
     }
 
-    let body: any = {};
+    let body: { pageno?: number; pagesize?: number; agentid?: string; call_status?: string } = {};
     try {
       const contentType = req.headers.get('content-type');
       if (contentType && contentType.includes('application/json')) {
@@ -110,7 +110,7 @@ export async function POST(req: NextRequest) {
         internalRecordingUrl: normalized.internalRecordingUrl,
         recordingAvailableAt: normalized.recordingAvailableAt,
         cost: normalized.cost,
-        costInr: (normalized as any).costInr || 0.0,
+        costInr: ('costInr' in normalized ? (normalized as { costInr?: number }).costInr : 0) || 0.0,
         currency: normalized.currency,
         followUpRequired: normalized.followUpRequired,
         followUpTime: normalized.followUpTime,
@@ -155,7 +155,7 @@ export async function POST(req: NextRequest) {
       created: createdCount,
       updated: updatedCount,
     });
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error('Manual reconciliation sync failed:', error);
     return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 });
   }

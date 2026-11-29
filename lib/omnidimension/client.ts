@@ -74,11 +74,26 @@ async function handleResponse<T>(response: Response): Promise<T> {
 // CLIENT METHODS
 // ==========================================
 
+interface RawOmniBot {
+  id: string | number;
+  name: string;
+  voice: string;
+  language?: string | string[];
+  system_prompt?: string;
+  greeting?: string;
+}
+
+interface RawOmniPhone {
+  id: string | number;
+  phone_number: string;
+  active_bot_id?: string | number | null;
+}
+
 export async function listAgents(): Promise<OmniAgent[]> {
   const res = await fetchWithRetry(`${BASE_URL}/agents`, { method: 'GET' });
-  const data = await handleResponse<any>(res);
+  const data = await handleResponse<{ bots?: RawOmniBot[]; agents?: RawOmniBot[] }>(res);
   const rawBots = data.bots || data.agents || [];
-  return rawBots.map((bot: any) => ({
+  return rawBots.map((bot) => ({
     id: String(bot.id),
     name: bot.name,
     voice: bot.voice,
@@ -90,8 +105,8 @@ export async function listAgents(): Promise<OmniAgent[]> {
 
 export async function getAgent(agentId: string): Promise<OmniAgent> {
   const res = await fetchWithRetry(`${BASE_URL}/agents/${agentId}`, { method: 'GET' });
-  const data = await handleResponse<any>(res);
-  const bot = data.bot || data;
+  const data = await handleResponse<{ bot?: RawOmniBot } & Partial<RawOmniBot>>(res);
+  const bot = (data.bot || data) as RawOmniBot;
   return {
     id: String(bot.id),
     name: bot.name,
@@ -119,7 +134,12 @@ export async function listCallLogs(filters?: {
   }
 
   const res = await fetchWithRetry(`${BASE_URL}/calls/logs?${query.toString()}`, { method: 'GET' });
-  const data = await handleResponse<any>(res);
+  const data = await handleResponse<{
+    call_log_data?: OmniCallLog[];
+    logs?: OmniCallLog[];
+    total_records?: number;
+    total?: number;
+  }>(res);
   const rawLogs = data.call_log_data || data.logs || [];
   const total = typeof data.total_records === 'number' ? data.total_records : (typeof data.total === 'number' ? data.total : rawLogs.length);
   return {
@@ -130,15 +150,18 @@ export async function listCallLogs(filters?: {
 
 export async function getCallLog(callId: string): Promise<OmniCallLog> {
   const res = await fetchWithRetry(`${BASE_URL}/calls/logs/${callId}`, { method: 'GET' });
-  const data = await handleResponse<any>(res);
-  const rawLog = (data.call_log_data && data.call_log_data[0]) || data.log || data;
+  const data = await handleResponse<{
+    call_log_data?: OmniCallLog[];
+    log?: OmniCallLog;
+  } & Partial<OmniCallLog>>(res);
+  const rawLog = (data.call_log_data && data.call_log_data[0]) || data.log || (data as OmniCallLog);
   return rawLog;
 }
 
 export async function dispatchCall(
   agentId: string,
   phoneNumber: string,
-  customVariables?: Record<string, any>,
+  customVariables?: Record<string, unknown>,
   fromNumberId?: string
 ): Promise<{ call_id: string; status: string }> {
   // Validate phone number format briefly
@@ -159,7 +182,13 @@ export async function dispatchCall(
     }
   }
 
-  const payload: any = {
+  const payload: {
+    agent_id: number;
+    to_number: string;
+    call_context: Record<string, unknown>;
+    custom_variables: Record<string, unknown>;
+    from_number_id?: number;
+  } = {
     agent_id: Number(agentId),
     to_number: phoneNumber,
     call_context: customVariables || {},
@@ -175,7 +204,12 @@ export async function dispatchCall(
     body: JSON.stringify(payload),
   });
   
-  const data = await handleResponse<any>(res);
+  const data = await handleResponse<{
+    requestId?: string | number;
+    call_id?: string | number;
+    id?: string | number;
+    status?: string;
+  }>(res);
   return {
     call_id: String(data.requestId || data.call_id || data.id || ''),
     status: data.status || 'dispatched'
@@ -184,9 +218,9 @@ export async function dispatchCall(
 
 export async function listPhoneNumbers(): Promise<OmniPhoneNumber[]> {
   const res = await fetchWithRetry(`${BASE_URL}/phone_number/list`, { method: 'GET' });
-  const data = await handleResponse<any>(res);
+  const data = await handleResponse<{ phone_numbers?: RawOmniPhone[] }>(res);
   const rawNumbers = data.phone_numbers || [];
-  return rawNumbers.map((num: any) => ({
+  return rawNumbers.map((num) => ({
     id: String(num.id),
     phone_number: num.phone_number,
     status: num.active_bot_id ? 'assigned' : 'unassigned',
@@ -209,24 +243,25 @@ export async function attachNumberToAgent(numberId: string, agentId: string): Pr
       agent_id: Number(agentId)
     }),
   });
-  await handleResponse<any>(res);
+  await handleResponse<Record<string, unknown>>(res);
   return { success: true };
 }
 
-export async function detachNumberFromAgent(numberId: string, agentId: string): Promise<{ success: boolean }> {
+export async function detachNumberFromAgent(numberId: string, _agentId?: string): Promise<{ success: boolean }> {
+  void _agentId;
   const res = await fetchWithRetry(`${BASE_URL}/phone_number/detach`, {
     method: 'POST',
     body: JSON.stringify({
       phone_number_id: Number(numberId)
     }),
   });
-  await handleResponse<any>(res);
+  await handleResponse<Record<string, unknown>>(res);
   return { success: true };
 }
 
 export async function createVoiceSession(
   agentId: string,
-  customVariables?: Record<string, any>
+  customVariables?: Record<string, unknown>
 ): Promise<OmniSession> {
   const payload = {
     agent_id: Number(agentId),
@@ -245,7 +280,69 @@ export async function createVoiceSession(
 // NORMALIZATION LAYER
 // ==========================================
 
-export function normalizeOmniCall(raw: any) {
+export interface RawOmniCall {
+  id?: string | number;
+  call_id?: string | number;
+  omnidim_call_id?: string | number;
+  requestId?: string | number | { id?: string | number };
+  call_request_id?: string | number | { id?: string | number };
+  agent_id?: string | number;
+  agentId?: string | number;
+  bot_id?: string | number;
+  agent_name?: string;
+  agentName?: string;
+  bot_name?: string;
+  customer_name?: string;
+  customerName?: string;
+  name?: string;
+  phone?: string;
+  from_number?: string;
+  to_number?: string;
+  email?: string;
+  direction?: string;
+  call_direction?: string;
+  status?: string;
+  call_status?: string;
+  channel_type?: string;
+  channelType?: string;
+  call_date?: string;
+  start_time?: string;
+  end_time?: string;
+  time_of_call?: string;
+  call_duration_in_minutes?: number | string;
+  call_duration_in_seconds?: number | string;
+  duration?: number | string;
+  duration_seconds?: number;
+  language?: string;
+  sentiment?: string;
+  sentiment_score?: string;
+  sentiment_details?: string;
+  sentiment_analysis_details?: string;
+  sentimentDetails?: string;
+  summary?: string;
+  transcript?: string | unknown;
+  call_conversation?: string;
+  call_report?: {
+    transcript?: unknown;
+    sentiment?: string;
+    summary?: string;
+  };
+  recording_url?: string | false | null;
+  recordingUrl?: string | false | null;
+  internal_recording_url?: string | false | null;
+  internalRecordingUrl?: string | false | null;
+  recording_available_at?: string;
+  cost?: number;
+  call_cost?: number;
+  callCost?: number;
+  currency?: string;
+  follow_up_required?: boolean;
+  followUpRequired?: boolean;
+  follow_up_time?: string;
+}
+
+export function normalizeOmniCall(rawInput: RawOmniCall | OmniCallLog) {
+  const raw = rawInput as RawOmniCall;
   const direction = (raw.direction || raw.call_direction || 'OUTBOUND').toUpperCase();
   
   // Inbound call matches caller number (from_number), outbound matches destination (to_number)
@@ -284,7 +381,7 @@ export function normalizeOmniCall(raw: any) {
       if (minutes > 0) {
         return (minutes * 60) + remainingSeconds;
       }
-      return raw.duration_seconds || raw.call_duration_in_seconds || raw.duration || 0;
+      return Number(raw.duration_seconds || raw.call_duration_in_seconds || raw.duration || 0);
     })(),
     language: raw.language || 'en',
     sentiment: raw.sentiment || raw.sentiment_score || raw.call_report?.sentiment || 'NEUTRAL',
@@ -311,7 +408,23 @@ export function normalizeOmniCall(raw: any) {
   };
 }
 
-export function normalizeOmniAgent(raw: any): OmniAgent {
+interface RawOmniAgent {
+  id?: string;
+  agent_id?: string;
+  name?: string;
+  voice?: string;
+  language?: string;
+  status?: string;
+  phone_number?: string;
+  phoneNumber?: string;
+  created_at?: string;
+  createdAt?: string;
+  total_calls?: number;
+  last_call?: string;
+  usage_cost?: number;
+}
+
+export function normalizeOmniAgent(raw: RawOmniAgent): OmniAgent {
   return {
     id: raw.id || raw.agent_id || '',
     name: raw.name || 'Voice Assistant',
@@ -326,7 +439,24 @@ export function normalizeOmniAgent(raw: any): OmniAgent {
   };
 }
 
-export function normalizeOmniLeadData(raw: any) {
+interface RawOmniLead {
+  name?: string;
+  phone?: string;
+  phone_number?: string;
+  to_number?: string;
+  email?: string;
+  company?: string | null;
+  requirement?: string | null;
+  summary?: string | null;
+  industry?: string | null;
+  budget?: string | null;
+  timeline?: string | null;
+  preferred_language?: string;
+  language?: string;
+  source?: string;
+}
+
+export function normalizeOmniLeadData(raw: RawOmniLead) {
   return {
     name: raw.name || '',
     phone: raw.phone || raw.phone_number || raw.to_number || '',

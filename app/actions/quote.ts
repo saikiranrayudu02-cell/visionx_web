@@ -35,7 +35,7 @@ export async function createQuoteLead(prevState: ActionResponse | null, formData
 
   try {
     // Create legacy QuoteLead to ensure existing dashboard remains unaffected
-    const quoteLead = await db.quoteLead.create({
+    await db.quoteLead.create({
       data: {
         name,
         email,
@@ -136,7 +136,7 @@ export async function createQuoteLead(prevState: ActionResponse | null, formData
 
     revalidatePath('/admin');
     return { success: true };
-  } catch (err: any) {
+  } catch (err: unknown) {
     console.error('Failed to create quote lead:', err);
     return { error: 'Failed to submit quote. Please try again.' };
   }

@@ -32,7 +32,6 @@ export async function POST(req: NextRequest) {
     // Validate payload structure
     const omnidimCallId = payload.id || payload.call_id || payload.omnidim_call_id;
     const phone = payload.phone || payload.to_number || payload.phone_number;
-    const agentId = payload.agent_id || payload.agentId;
 
     if (!omnidimCallId || !phone) {
       console.warn('Webhook payload missing required fields.');
@@ -103,7 +102,7 @@ export async function POST(req: NextRequest) {
       internalRecordingUrl: normalized.internalRecordingUrl,
       recordingAvailableAt: normalized.recordingAvailableAt,
       cost: normalized.cost,
-      costInr: (normalized as any).costInr || 0.0,
+      costInr: ('costInr' in normalized ? (normalized as { costInr?: number }).costInr : 0) || 0.0,
       currency: normalized.currency,
       followUpRequired: normalized.followUpRequired,
       followUpTime: normalized.followUpTime,
@@ -124,7 +123,7 @@ export async function POST(req: NextRequest) {
     }
 
     // 4. Update Lead status and last call metrics
-    const leadUpdates: any = {
+    const leadUpdates: Parameters<typeof db.lead.update>[0]['data'] = {
       lastCallId: voiceCall.id,
       lastContactedAt: new Date(),
     };
@@ -205,7 +204,7 @@ export async function POST(req: NextRequest) {
     }
 
     return NextResponse.json({ success: true, callId: voiceCall.id, leadId: relatedLead.id });
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error('Webhook processing failure:', error);
     // User-friendly error message, scrub secrets/sensitive traces
     return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 });

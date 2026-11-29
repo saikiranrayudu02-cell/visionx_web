@@ -7,11 +7,11 @@ export interface ExperienceOption {
   description: string;
 }
 
-export interface BusinessType extends ExperienceOption {}
-export interface ProjectType extends ExperienceOption {}
-export interface Feature extends ExperienceOption {}
-export interface Goal extends ExperienceOption {}
-export interface CurrentStatus extends ExperienceOption {}
+export type BusinessType = ExperienceOption;
+export type ProjectType = ExperienceOption;
+export type Feature = ExperienceOption;
+export type Goal = ExperienceOption;
+export type CurrentStatus = ExperienceOption;
 
 export interface ContactInfo {
   name: string;

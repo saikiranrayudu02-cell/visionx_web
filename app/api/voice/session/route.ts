@@ -50,7 +50,7 @@ export async function POST(req: NextRequest) {
     }
 
     // 2. Prepare safe customer context
-    const customVariables: Record<string, any> = {
+    const customVariables: Record<string, unknown> = {
       name: name || 'Web Visitor',
       email: email || '',
       lead_id: leadId,
@@ -70,8 +70,9 @@ export async function POST(req: NextRequest) {
       sessionId: session.session_id,
       leadId: leadId,
     });
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error('Failed to create voice session:', error);
-    return NextResponse.json({ error: error.message || 'Failed to initialize voice session' }, { status: 500 });
+    const message = error instanceof Error ? error.message : 'Failed to initialize voice session';
+    return NextResponse.json({ error: message }, { status: 500 });
   }
 }

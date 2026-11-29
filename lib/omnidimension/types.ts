@@ -36,7 +36,7 @@ export interface OmniCallLog {
   currency?: string;
   follow_up_required?: boolean;
   follow_up_time?: string;
-  extracted_variables?: Record<string, any>;
+  extracted_variables?: Record<string, unknown>;
   channel_type?: string;
   raw_payload?: string;
   customer_name?: string;

@@ -4,35 +4,50 @@ import React, { useRef, useMemo, useEffect, useState } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import { Points, Group, AdditiveBlending } from 'three';
 
+/* ─── Deterministic PRNG for Pure Particle Generation ─── */
+function pseudoRandom(seed: number): number {
+  const x = Math.sin(seed * 12.9898 + 78.233) * 43758.5453;
+  return x - Math.floor(x);
+}
+
 /* ─── Floating Particles ─── */
 function Particles({ sliderPosition, reducedMotion }: { sliderPosition: React.RefObject<number>; reducedMotion: boolean }) {
   const meshRef = useRef<Points>(null);
   const count = typeof window !== 'undefined' && window.innerWidth < 768 ? 60 : 150;
 
-  const [positions, velocities] = useMemo(() => {
+  const { positions, initialVelocities } = useMemo(() => {
     const pos = new Float32Array(count * 3);
     const vel = new Float32Array(count * 3);
     for (let i = 0; i < count; i++) {
-      pos[i * 3] = (Math.random() - 0.5) * 10;
-      pos[i * 3 + 1] = (Math.random() - 0.5) * 6;
-      pos[i * 3 + 2] = (Math.random() - 0.5) * 4;
-      vel[i * 3] = (Math.random() - 0.5) * 0.003;
-      vel[i * 3 + 1] = (Math.random() - 0.5) * 0.003;
-      vel[i * 3 + 2] = (Math.random() - 0.5) * 0.002;
+      pos[i * 3] = (pseudoRandom(i * 6 + 1) - 0.5) * 10;
+      pos[i * 3 + 1] = (pseudoRandom(i * 6 + 2) - 0.5) * 6;
+      pos[i * 3 + 2] = (pseudoRandom(i * 6 + 3) - 0.5) * 4;
+      vel[i * 3] = (pseudoRandom(i * 6 + 4) - 0.5) * 0.003;
+      vel[i * 3 + 1] = (pseudoRandom(i * 6 + 5) - 0.5) * 0.003;
+      vel[i * 3 + 2] = (pseudoRandom(i * 6 + 6) - 0.5) * 0.002;
     }
-    return [pos, vel];
+    return { positions: pos, initialVelocities: vel };
   }, [count]);
+
+  const velocitiesRef = useRef<Float32Array>(new Float32Array(0));
+
+  useEffect(() => {
+    velocitiesRef.current = new Float32Array(initialVelocities);
+  }, [initialVelocities]);
 
   const sizes = useMemo(() => {
     const s = new Float32Array(count);
     for (let i = 0; i < count; i++) {
-      s[i] = Math.random() * 2.5 + 0.5;
+      s[i] = pseudoRandom(i * 7 + 99) * 2.5 + 0.5;
     }
     return s;
   }, [count]);
 
   useFrame(() => {
     if (!meshRef.current || reducedMotion) return;
+    const velocities = velocitiesRef.current;
+    if (velocities.length === 0) return;
+
     const posAttr = meshRef.current.geometry.attributes.position;
     const arr = posAttr.array as Float32Array;
     const slider = sliderPosition.current ?? 0.5;
@@ -143,10 +158,13 @@ export function TransformationScene({ sliderPosition }: { sliderPosition: React.
   // Detect prefers-reduced-motion
   useEffect(() => {
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-    setReducedMotion(mq.matches);
+    const initTimer = setTimeout(() => setReducedMotion(mq.matches), 0);
     const handler = (e: MediaQueryListEvent) => setReducedMotion(e.matches);
     mq.addEventListener('change', handler);
-    return () => mq.removeEventListener('change', handler);
+    return () => {
+      clearTimeout(initTimer);
+      mq.removeEventListener('change', handler);
+    };
   }, []);
 
   // IntersectionObserver — pause canvas when out of viewport

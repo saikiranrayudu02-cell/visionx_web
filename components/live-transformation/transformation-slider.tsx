@@ -7,10 +7,10 @@ import { BeforeWebsite } from './before-website';
 import { AfterWebsite } from './after-website';
 
 interface TransformationSliderProps {
-  sliderPositionRef: React.RefObject<number>;
+  onPositionChange?: (pos: number) => void;
 }
 
-export function TransformationSlider({ sliderPositionRef }: TransformationSliderProps) {
+export function TransformationSlider({ onPositionChange }: TransformationSliderProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const sliderRef = useRef<HTMLDivElement>(null);
   const isDragging = useRef(false);
@@ -19,6 +19,7 @@ export function TransformationSlider({ sliderPositionRef }: TransformationSlider
   const rafId = useRef<number>(0);
 
   const [sliderPercent, setSliderPercent] = useState(50);
+  const [dragging, setDragging] = useState(false);
   const [showHint, setShowHint] = useState(true);
   const [reducedMotion, setReducedMotion] = useState(false);
 
@@ -26,17 +27,18 @@ export function TransformationSlider({ sliderPositionRef }: TransformationSlider
 
   useEffect(() => {
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-    setReducedMotion(mq.matches);
+    const initTimer = setTimeout(() => setReducedMotion(mq.matches), 0);
     const handler = (e: MediaQueryListEvent) => setReducedMotion(e.matches);
     mq.addEventListener('change', handler);
-    return () => mq.removeEventListener('change', handler);
+    return () => {
+      clearTimeout(initTimer);
+      mq.removeEventListener('change', handler);
+    };
   }, []);
 
   useEffect(() => {
-    if (sliderPositionRef && 'current' in sliderPositionRef) {
-      (sliderPositionRef as React.MutableRefObject<number>).current = sliderPercent / 100;
-    }
-  }, [sliderPercent, sliderPositionRef]);
+    onPositionChange?.(sliderPercent / 100);
+  }, [sliderPercent, onPositionChange]);
 
   // First-load auto-demo
   useEffect(() => {
@@ -73,6 +75,7 @@ export function TransformationSlider({ sliderPositionRef }: TransformationSlider
 
   const handleStart = useCallback((clientX: number) => {
     isDragging.current = true;
+    setDragging(true);
     hasInteracted.current = true;
     setShowHint(false);
     updateSlider(clientX);
@@ -88,6 +91,7 @@ export function TransformationSlider({ sliderPositionRef }: TransformationSlider
 
   const handleEnd = useCallback(() => {
     isDragging.current = false;
+    setDragging(false);
   }, []);
 
   useEffect(() => {
@@ -214,7 +218,7 @@ export function TransformationSlider({ sliderPositionRef }: TransformationSlider
             style={{
               left: `${sliderPercent}%`,
               transform: 'translateX(-50%)',
-              transition: isDragging.current ? 'none' : 'left 0.4s cubic-bezier(0.16, 1, 0.3, 1)',
+              transition: dragging ? 'none' : 'left 0.4s cubic-bezier(0.16, 1, 0.3, 1)',
             }}
           >
             {/* Vertical Lime line */}

@@ -3,19 +3,48 @@
 import React, { useState, useTransition, useMemo, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
-  LogOut, RefreshCw, Mail, Calendar, Phone, MapPin, ClipboardList, Database,
+  LogOut, RefreshCw, Mail, Phone, MapPin, ClipboardList, Database,
   LayoutDashboard, Bot, PhoneCall, Users, BarChart3, Settings, Play, Pause,
-  Trash2, CheckCircle, AlertTriangle, PlayCircle, Info, Copy, Check, ChevronRight, ChevronLeft,
+  Trash2, CheckCircle, PlayCircle, Info, ChevronRight, ChevronLeft,
   UserPlus, FileSpreadsheet, List, Shield, HelpCircle, AudioLines, Search, Filter,
-  TrendingUp, Download, Eye, Clock, X, DollarSign, CalendarRange, Star, ArrowUpRight,
-  MessageSquare, Volume2, VolumeX
+  TrendingUp, Download, Eye, Clock, X, Star, Volume2, VolumeX
 } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import {
   logoutAdmin, triggerOutboundCall, createBulkCampaign,
-  updateCampaignStatus, updatePhoneNumberAttach, createCrmLead, updateCrmLead,
+  updateCampaignStatus, updatePhoneNumberAttach, createCrmLead,
   triggerDirectCall
 } from '@/app/actions/admin';
+
+function getErrorMessage(err: unknown, fallback: string): string {
+  return err instanceof Error ? err.message : fallback;
+}
+
+function filterVoiceCalls(
+  voiceCalls: VoiceCall[],
+  searchQuery: string,
+  filterAgent: string,
+  filterDirection: string,
+  filterStatus: string,
+  filterSentiment: string,
+  activeTab: string
+): VoiceCall[] {
+  if (activeTab !== 'voice_calls' && activeTab !== 'voice_overview') return [];
+  const q = searchQuery.toLowerCase();
+  return voiceCalls.filter((call) => {
+    const matchSearch =
+      call.customerName?.toLowerCase().includes(q) ||
+      call.phone.includes(searchQuery) ||
+      call.omnidimCallId.toLowerCase().includes(q);
+
+    const matchAgent = filterAgent === 'All' || call.agentId === filterAgent;
+    const matchDir = filterDirection === 'All' || call.direction === filterDirection;
+    const matchStatus = filterStatus === 'All' || call.status === filterStatus;
+    const matchSentiment = filterSentiment === 'All' || call.sentiment === filterSentiment;
+
+    return matchSearch && matchAgent && matchDir && matchStatus && matchSentiment;
+  });
+}
 
 // ==========================================
 // TYPE DEFINITIONS
@@ -154,9 +183,9 @@ export interface OmniAgent {
   name: string;
   voice: string;
   language: string;
-  status: string;
+  status?: string;
   phone_number?: string;
-  created_at: string;
+  created_at?: string;
   total_calls?: number;
   last_call?: string;
   usage_cost?: number;
@@ -205,12 +234,15 @@ export function AudioPlayer({ src }: AudioPlayerProps) {
   const [isMuted, setIsMuted] = useState(false);
 
   useEffect(() => {
-    setIsPlaying(false);
-    setCurrentTime(0);
-    setDuration(0);
+    const resetTimer = setTimeout(() => {
+      setIsPlaying(false);
+      setCurrentTime(0);
+      setDuration(0);
+    }, 0);
     if (audioRef.current) {
       audioRef.current.load();
     }
+    return () => clearTimeout(resetTimer);
   }, [src]);
 
   const handlePlayPause = () => {
@@ -363,7 +395,7 @@ export function AdminDashboard({
   const [selectedCall, setSelectedCall] = useState<VoiceCall | null>(null);
   const [selectedLead, setSelectedLead] = useState<CrmLead | null>(null);
   const [confirmCallLead, setConfirmCallLead] = useState<CrmLead | null>(null);
-  const [confirmCallAgentId, setConfirmCallAgentId] = useState('');
+  const [confirmCallAgentId, setConfirmCallAgentId] = useState(agents[0]?.id || '');
   const [confirmCallReason, setConfirmCallReason] = useState('');
   const [newLeadModal, setNewLeadModal] = useState(false);
   const [newCampaignModal, setNewCampaignModal] = useState(false);
@@ -373,15 +405,7 @@ export function AdminDashboard({
   const [directDialPhone, setDirectDialPhone] = useState('');
   const [directDialName, setDirectDialName] = useState('');
   const [directDialReason, setDirectDialReason] = useState('');
-  const [directDialAgentId, setDirectDialAgentId] = useState('');
-
-  // Set default agent if agents are available
-  useEffect(() => {
-    if (agents.length > 0) {
-      if (!confirmCallAgentId) setConfirmCallAgentId(agents[0].id);
-      if (!directDialAgentId) setDirectDialAgentId(agents[0].id);
-    }
-  }, [agents, confirmCallAgentId, directDialAgentId]);
+  const [directDialAgentId, setDirectDialAgentId] = useState(agents[0]?.id || '');
 
   // New Lead Form State
   const [leadForm, setLeadForm] = useState({
@@ -399,7 +423,7 @@ export function AdminDashboard({
     agentId: '',
     selectedLeadIds: [] as string[],
     csvFile: null as File | null,
-    csvLeads: [] as any[],
+    csvLeads: [] as Array<{ name: string; phone: string; email: string }>,
   });
 
   const [campaignUploadError, setCampaignUploadError] = useState('');
@@ -440,7 +464,7 @@ export function AdminDashboard({
         const result = await response.json();
         showToast(`Sync complete! Processed: ${result.processed}, Added: ${result.created}, Updated: ${result.updated}`, 'success');
         router.refresh();
-      } catch (err) {
+      } catch {
         showToast('Failed to reconcile call logs.', 'error');
       }
     });
@@ -533,7 +557,7 @@ export function AdminDashboard({
       link.click();
       document.body.removeChild(link);
       showToast('CSV downloaded successfully', 'success');
-    } catch (err) {
+    } catch {
       showToast('Failed to generate CSV export', 'error');
     }
   };
@@ -555,8 +579,8 @@ export function AdminDashboard({
       setNewLeadModal(false);
       setLeadForm({ name: '', phone: '', email: '', company: '', requirement: '', preferredLanguage: 'English' });
       router.refresh();
-    } catch (err: any) {
-      showToast(err.message || 'Failed to create lead', 'error');
+    } catch (err: unknown) {
+      showToast(getErrorMessage(err, 'Failed to create lead'), 'error');
     }
   };
 
@@ -572,7 +596,6 @@ export function AdminDashboard({
     }
 
     const leadName = confirmCallLead.name;
-    const leadPhone = confirmCallLead.phone;
 
     try {
       showToast(`Initiating call to ${leadName}...`, 'info');
@@ -581,8 +604,8 @@ export function AdminDashboard({
       setConfirmCallLead(null);
       setConfirmCallReason('');
       router.refresh();
-    } catch (err: any) {
-      showToast(err.message || 'Call dispatch failed.', 'error');
+    } catch (err: unknown) {
+      showToast(getErrorMessage(err, 'Call dispatch failed.'), 'error');
     }
   };
 
@@ -609,8 +632,8 @@ export function AdminDashboard({
       setDirectDialName('');
       setDirectDialReason('');
       router.refresh();
-    } catch (err: any) {
-      showToast(err.message || 'Direct call dispatch failed.', 'error');
+    } catch (err: unknown) {
+      showToast(getErrorMessage(err, 'Direct call dispatch failed.'), 'error');
     }
   };
 
@@ -657,8 +680,8 @@ export function AdminDashboard({
 
         setCampaignForm((prev) => ({ ...prev, csvLeads: parsedLeads }));
         showToast(`Successfully parsed ${parsedLeads.length} leads from CSV!`, 'success');
-      } catch (err: any) {
-        setCampaignUploadError(err.message || 'Failed to parse CSV file.');
+      } catch (err: unknown) {
+        setCampaignUploadError(getErrorMessage(err, 'Failed to parse CSV file.'));
         setCampaignForm((prev) => ({ ...prev, csvFile: null, csvLeads: [] }));
       }
     };
@@ -702,8 +725,8 @@ export function AdminDashboard({
       setNewCampaignModal(false);
       setCampaignForm({ name: '', agentId: '', selectedLeadIds: [], csvFile: null, csvLeads: [] });
       router.refresh();
-    } catch (err: any) {
-      showToast(err.message || 'Failed to build campaign.', 'error');
+    } catch (err: unknown) {
+      showToast(getErrorMessage(err, 'Failed to build campaign.'), 'error');
     }
   };
 
@@ -717,8 +740,8 @@ export function AdminDashboard({
       await updateCampaignStatus(campaignId, action);
       showToast(`Campaign status updated to ${action.toLowerCase()}`, 'success');
       router.refresh();
-    } catch (err: any) {
-      showToast(err.message || 'Failed to update campaign status.', 'error');
+    } catch (err: unknown) {
+      showToast(getErrorMessage(err, 'Failed to update campaign status.'), 'error');
     }
   };
 
@@ -736,8 +759,8 @@ export function AdminDashboard({
       await updatePhoneNumberAttach(numberId, agentId || null);
       showToast(`Phone number configurations updated successfully.`, 'success');
       router.refresh();
-    } catch (err: any) {
-      showToast(err.message || 'Configuration failed', 'error');
+    } catch (err: unknown) {
+      showToast(getErrorMessage(err, 'Configuration failed'), 'error');
     }
   };
 
@@ -771,22 +794,15 @@ export function AdminDashboard({
     });
   }, [crmLeads, searchQuery, filterLeadStatus, filterSentiment, activeTab]);
 
-  const filteredCalls = useMemo(() => {
-    if (activeTab !== 'voice_calls' && activeTab !== 'voice_overview') return [];
-    return voiceCalls.filter((call) => {
-      const matchSearch =
-        call.customerName?.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        call.phone.includes(searchQuery) ||
-        call.omnidimCallId.toLowerCase().includes(searchQuery.toLowerCase());
-
-      const matchAgent = filterAgent === 'All' || call.agentId === filterAgent;
-      const matchDir = filterDirection === 'All' || call.direction === filterDirection;
-      const matchStatus = filterStatus === 'All' || call.status === filterStatus;
-      const matchSentiment = filterSentiment === 'All' || call.sentiment === filterSentiment;
-
-      return matchSearch && matchAgent && matchDir && matchStatus && matchSentiment;
-    });
-  }, [voiceCalls, searchQuery, filterAgent, filterDirection, filterStatus, filterSentiment, activeTab]);
+  const filteredCalls = filterVoiceCalls(
+    voiceCalls,
+    searchQuery,
+    filterAgent,
+    filterDirection,
+    filterStatus,
+    filterSentiment,
+    activeTab
+  );
 
   // ==========================================
   // ANALYTICS & STATS ENGINE
@@ -2347,7 +2363,7 @@ export function AdminDashboard({
                           // Try parsing JSON list of items
                           const parsed = JSON.parse(selectedCall.transcript);
                           if (Array.isArray(parsed)) {
-                            return parsed.map((item: any, idx: number) => (
+                            return parsed.map((item: { sender?: string; text?: string }, idx: number) => (
                               <div key={idx} className="space-y-0.5" style={{ contentVisibility: 'auto' }}>
                                 <span className={`text-[9px] font-bold block uppercase tracking-wider ${item.sender === 'user' ? 'text-blue-400' : 'text-purple-400'}`}>
                                   {item.sender === 'user' ? 'Customer' : 'Voice AI'}

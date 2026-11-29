@@ -67,7 +67,11 @@ export function LiveTransformation() {
 
       {/* Comparison Slider */}
       <div className="relative z-10">
-        <TransformationSlider sliderPositionRef={sliderPositionRef} />
+        <TransformationSlider
+          onPositionChange={(pos) => {
+            sliderPositionRef.current = pos;
+          }}
+        />
       </div>
 
       {/* CTA Block */}

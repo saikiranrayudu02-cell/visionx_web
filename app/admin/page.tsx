@@ -30,13 +30,14 @@ export default async function AdminPage() {
     return <AdminLogin />;
   }
 
-  let quoteLeads: any[] = [];
-  let crmLeads: any[] = [];
-  let voiceCalls: any[] = [];
-  let campaigns: any[] = [];
-  let auditLogs: any[] = [];
-  let agents: any[] = [];
-  let phoneNumbers: any[] = [];
+  type AdminDashboardProps = React.ComponentProps<typeof AdminDashboard>;
+  let quoteLeads: AdminDashboardProps['quoteLeads'] = [];
+  let crmLeads: AdminDashboardProps['crmLeads'] = [];
+  let voiceCalls: AdminDashboardProps['voiceCalls'] = [];
+  let campaigns: AdminDashboardProps['campaigns'] = [];
+  let auditLogs: AdminDashboardProps['auditLogs'] = [];
+  let agents: AdminDashboardProps['agents'] = [];
+  let phoneNumbers: AdminDashboardProps['phoneNumbers'] = [];
 
   try {
     const data = await Promise.all([

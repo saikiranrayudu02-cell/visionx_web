@@ -322,7 +322,7 @@ export async function createCrmLead(data: {
   return { success: true, leadId: lead.id };
 }
 
-export async function updateCrmLead(leadId: string, updates: any) {
+export async function updateCrmLead(leadId: string, updates: Parameters<typeof db.lead.update>[0]['data']) {
   const cookieStore = await cookies();
   const isAuthenticated = cookieStore.get('admin_session')?.value === 'true';
   if (!isAuthenticated) throw new Error('Unauthorized');
@@ -389,7 +389,7 @@ async function runCampaignCalls(campaignId: string) {
       });
 
       // Create VoiceCall record
-      const call = await db.voiceCall.create({
+      await db.voiceCall.create({
         data: {
           omnidimCallId: dispatchResult.call_id,
           agentId: campaign.agentId,
